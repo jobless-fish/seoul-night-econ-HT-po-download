@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>요요 포트폴리오 자료</title>
+<meta name="description" content="2026 서울 야간경제 해커톤 본선 진출작 요요의 포트폴리오 슬라이드와 문서. 역할별로 골라 받아 고쳐 쓰는 자료입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--fg:#17171a;--soft:#5d5d66;--line:#e2e0da;--acc:#ff5a1f;--accbg:#fff0e8;--chip:#efede7}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--card:#1b1b1f;--fg:#f2f1ee;--soft:#a3a3ad;--line:#2d2d33;--acc:#ff7a45;--accbg:#2a1a12;--chip:#25252a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:72px 0 40px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--acc);background:var(--accbg);padding:5px 12px;border-radius:999px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.15;margin:18px 0 14px;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--soft);max-width:680px;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--card)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{border-color:var(--fg)}
+.btn.main:hover{filter:brightness(1.05);border-color:var(--acc)}
+.btn small{font-weight:500;opacity:.75}
+section{padding:36px 0}
+h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step b{display:block;font-size:13px;color:var(--acc);margin-bottom:6px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.ph{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ph h3{margin:0;font-size:21px}
+.ph p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px}
+.seg button{font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--soft);padding:7px 14px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hero{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:var(--chip);object-fit:cover}
+.thumbs{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:10px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none;line-height:0}
+.thumbs button[aria-current=true]{border-color:var(--acc)}
+.thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.doc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.doc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none}
+.doc a:hover{border-color:var(--fg)}
+.doc b{display:block;font-size:17px}
+.doc span{color:var(--soft);font-size:14px}
+.ext{font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.05em}
+.rules{margin:0;padding-left:20px;color:var(--soft)}
+.rules li{margin:4px 0}
+footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:96vw;max-height:88vh;display:block;border-radius:8px}
+dialog .nav{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-top:10px;font-weight:700}
+dialog .nav button{font:inherit;font-weight:700;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+@media (max-width:640px){header{padding:48px 0 24px}.thumbs{grid-template-columns:repeat(5,1fr)}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">2026 서울 야간경제 해커톤 · 본선 진출</span>
+  <h1>요요 포트폴리오 자료</h1>
+  <p class="lead">밤 시간 빈 테이블을 근처 손님과 이어 주는 PWA, 요요를 만든 팀의 포트폴리오입니다. 팀 전체와 역할 5개, 각각 어두운 버전과 밝은 버전의 9장 슬라이드, 그리고 문서 한 권이 있습니다. 이름 칸은 비어 있으니 받아서 본인 내용으로 채워 쓰면 됩니다.</p>
+  <div class="actions">
+    <a class="btn main" href="https://github.com/jobless-fish/seoul-night-econ-HT-po-download/releases/latest/download/yoyo-portfolio.zip">전체 한 번에 받기 <small>ZIP · 약 50MB</small></a>
+    <a class="btn" href="files/00-사용 안내.pdf">사용 안내 PDF</a>
+    <a class="btn" href="#slides">슬라이드 보기</a>
+  </div>
+</header>
+
+<section id="guide">
+  <h2>3단계로 쓰기</h2>
+  <p class="sub">자세한 내용과 AI에게 맡길 때 복사해 쓰는 요청 문장은 <a href="files/00-사용 안내.pdf">사용 안내</a>에 있습니다.</p>
+  <div class="steps">
+    <div class="step"><b>1 · 고르기</b><p>아래에서 내 역할과 어두운 · 밝은 버전을 고릅니다.</p></div>
+    <div class="step"><b>2 · 채우기</b><p>HTML 원본을 받아 노란 【…】 칸에 이름, 사진, 학력, 경력, 연락처를 넣고 내가 한 일로 문장을 다듬습니다.</p></div>
+    <div class="step"><b>3 · 내보내기</b><p>브라우저에서 열고 인쇄 &gt; PDF로 저장합니다. 노란 배경은 지우고 냅니다. 바로 낼 거라면 PDF를 그대로 써도 됩니다.</p></div>
+  </div>
+</section>
+
+<section id="slides">
+  <h2>슬라이드</h2>
+  <p class="sub">9장 구성: 표지, 목차, 소개, 핵심역량, 프로젝트 경험, 기술 아키텍처, 워크플로우, 지원동기, 연락처. 이미지를 누르면 크게 볼 수 있습니다.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="panel">
+    <div class="ph">
+      <div><h3 id="pt"></h3><p id="pd"></p></div>
+      <div class="seg" id="seg">
+        <button type="button" data-v="dark" aria-pressed="true">어두운</button>
+        <button type="button" data-v="light" aria-pressed="false">밝은</button>
+      </div>
+    </div>
+    <img class="hero" id="hero" alt="">
+    <div class="thumbs" id="thumbs"></div>
+    <div class="dl">
+      <a class="btn main" id="dpdf" download>PDF 받기 <small>9쪽</small></a>
+      <a class="btn" id="dhtml" download="portfolio.html">고쳐 쓰는 HTML 원본</a>
+      <a class="btn" id="dshot" download="shot.jpg">프로젝트 화면 이미지 <small>HTML과 같은 폴더에</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="document">
+  <h2>문서 포트폴리오</h2>
+  <p class="sub">사용 안내, 팀 전체, 기술 아키텍처 · 워크플로우, 역할별 5개를 한 파일에 담았습니다.</p>
+  <div class="doc">
+    <a href="files/6-document/요요 포트폴리오 자료.pdf"><span class="ext">PDF</span><b>바로 읽기 · 보내기</b><span>27쪽</span></a>
+    <a href="files/6-document/요요 포트폴리오 자료.docx" download><span class="ext">WORD</span><b>고쳐 쓰기</b><span>워드나 구글 문서에서 열기</span></a>
+    <a href="files/6-document/요요 포트폴리오 자료.md" download><span class="ext">MARKDOWN</span><b>AI에게 첨부하기</b><span>내용만 담은 텍스트</span></a>
+    <a href="files/00-사용 안내.md" download><span class="ext">MARKDOWN</span><b>사용 안내</b><span>요청 문장을 복사하기 쉬운 형식</span></a>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>꼭 지킬 것</h2>
+  <ul class="rules">
+    <li>결과는 <b>본선 진출</b>로만 씁니다. 수상으로 바꾸지 않습니다.</li>
+    <li>숫자는 기록에 있는 것만 씁니다. 가정이나 추정은 그렇다고 적습니다.</li>
+    <li>팀 작업과 내가 한 일을 나눠서 씁니다.</li>
+    <li>API 키나 접속 주소 같은 비밀값은 어디에도 넣지 않습니다.</li>
+  </ul>
+</section>
+
+<footer>요요 · 2026 서울 야간경제 해커톤 본선 진출. 자료는 팀원 누구나 고쳐 쓸 수 있도록 이름을 비워 두었습니다.</footer>
+</div>
+
+<dialog id="lb">
+  <img id="lbimg" alt="">
+  <div class="nav"><button type="button" id="lbp">이전</button><span id="lbn"></span><button type="button" id="lbx">닫기</button><button type="button" id="lbnx">다음</button></div>
+</dialog>
+
+<script>
+const P=[
+ {k:"0-team",f:"team",t:"팀 전체",d:"프로젝트 소개용. 역할을 앞에 두고 이름은 직접 넣습니다."},
+ {k:"1-pm",f:"pm",t:"PM",d:"PM · 통합 · 발표"},
+ {k:"2-frontend",f:"fe",t:"프론트엔드",d:"손님 · 사장님 화면, 지도"},
+ {k:"3-backend",f:"be",t:"백엔드",d:"매칭 서버, 실시간 연결, 배포"},
+ {k:"4-data",f:"data",t:"데이터",d:"데이터 · 인증 · DB"},
+ {k:"5-design",f:"design",t:"디자인",d:"디자인 · UX/UI · 대시보드"}
+];
+const NAMES=["표지","목차","소개","핵심역량","프로젝트 경험","기술 아키텍처","워크플로우","지원동기","연락처"];
+let cur=0,v="dark",idx=0;
+const $=id=>document.getElementById(id);
+const base=()=>`files/${P[cur].k}/${v}/`;
+const img=i=>`${base()}jpg/${String(i+1).padStart(2,"0")}.jpg`;
+P.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=p.t;b.onclick=()=>{cur=i;idx=0;render()};$("tabs").append(b)});
+$("seg").querySelectorAll("button").forEach(b=>b.onclick=()=>{v=b.dataset.v;render()});
+function show(i){idx=i;$("hero").src=img(i);$("hero").alt=`${P[cur].t} ${NAMES[i]} 슬라이드`;$("thumbs").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i))}
+function render(){
+ const p=P[cur];
+ $("tabs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-selected",i===cur));
+ $("seg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+ $("pt").textContent=`${p.t} · ${v==="dark"?"어두운":"밝은"} 버전`;$("pd").textContent=p.d;
+ const th=$("thumbs");th.innerHTML="";
+ NAMES.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.title=n;b.innerHTML=`<img loading="lazy" alt="${n}" src="${img(i)}">`;b.onclick=()=>show(i);th.append(b)});
+ show(idx);
+ $("dpdf").href=`${base()}${PDF[p.k][v]}`;
+ $("dhtml").href=`${base()}portfolio.html`;
+ $("dshot").href=`${base()}shot.jpg`;
+}
+const PDF={"4-data": {"light": "data-light.pdf", "dark": "data-dark.pdf"}, "1-pm": {"light": "pm-light.pdf", "dark": "pm-dark.pdf"}, "0-team": {"light": "team-light.pdf", "dark": "team-dark.pdf"}, "2-frontend": {"light": "frontend-light.pdf", "dark": "frontend-dark.pdf"}, "5-design": {"light": "design-light.pdf", "dark": "design-dark.pdf"}, "3-backend": {"light": "backend-light.pdf", "dark": "backend-dark.pdf"}};
+const lb=$("lb");
+function lbShow(){$("lbimg").src=img(idx);$("lbn").textContent=`${idx+1} / 9 · ${NAMES[idx]}`}
+$("hero").onclick=()=>{lbShow();lb.showModal()};
+$("lbp").onclick=()=>{show((idx+8)%9);lbShow()};
+$("lbnx").onclick=()=>{show((idx+1)%9);lbShow()};
+$("lbx").onclick=()=>lb.close();
+lb.onclick=e=>{if(e.target===lb)lb.close()};
+document.addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")$("lbp").click();if(e.key==="ArrowRight")$("lbnx").click()});
+render();
+</script>
+</body>
+</html>
