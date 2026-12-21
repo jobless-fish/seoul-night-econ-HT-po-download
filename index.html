@@ -174,7 +174,7 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
     <p class="lead">밤 시간 빈 테이블을 근처 손님과 이어 주는 PWA 요요의 포트폴리오. 팀 전체와 역할 5개, 어두운 · 밝은 버전 9장 슬라이드, 문서, 발표자료와 시연영상. 이름 칸은 비워 두었습니다.</p>
   </div>
   <div class="actions">
-    <a class="btn main" href="yoyo-portfolio.zip" download="yoyo-portfolio.zip">전체 받기 <small>ZIP · 57MB</small></a>
+    <a class="btn main" href="yoyo-portfolio.zip" download="yoyo-portfolio.zip">전체 받기 <small>ZIP · 63MB</small></a>
     <a class="btn" href="files/00-사용 안내.pdf">사용 안내 PDF</a>
   </div>
   <nav class="views" id="views">
@@ -253,12 +253,12 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
   </div>
   <div class="panel pk">
     <div class="pkh"><b>영상</b><span id="vdesc">37초 · 손님 앱, 사장님 화면, 서버 데이터 흐름</span></div>
-    <div class="vtabs" role="tablist"><button type="button" class="on" data-v="0">시연영상 37초</button><button type="button" data-v="1">발표영상 2분 · 이름 가림</button></div>
+    <div class="vtabs" role="tablist"><button type="button" class="on" data-v="0">시연영상 37초</button><button type="button" data-v="1">발표영상 2분 · 이름 가림</button><button type="button" data-v="2">발표영상 2분 · 원본</button></div>
     <div class="herobox"><video id="pkvid" controls playsinline preload="metadata" poster="files/7-pitch/poster.jpg" src="files/7-pitch/요요-시연영상-37초.mp4"></video></div>
     <div class="dl">
       <a class="btn" id="vdl" href="files/7-pitch/요요-시연영상-37초.mp4" download>영상 받기 <small>MP4 · 2.7MB</small></a>
     </div>
-    <p class="note">발표자료와 발표영상의 팀원 이름은 역할로 바꾸거나 가렸고, 발표영상에서 이름을 말하는 소개와 마무리 인사는 소리를 껐습니다.</p>
+    <p class="note">이름 가림 영상은 팀원 이름을 역할로 바꾸고 이름을 말하는 소개와 마무리 인사의 소리를 껐습니다. 원본은 이름이 그대로 나옵니다.</p>
   </div>
 </section>
 
@@ -350,7 +350,7 @@ function goSlide(i){pvIdx=Math.max(0,Math.min(8,i));place();mark(pvIdx)}
 function mark(i){$("pvn").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i))}
 let wheelT=0;$("pvbox").addEventListener("wheel",e=>{e.preventDefault();const t=Date.now();if(t-wheelT<350||Math.abs(e.deltaY)<8)return;wheelT=t;goSlide(pvIdx+(e.deltaY>0?1:-1))},{passive:false});
 new ResizeObserver(fit).observe($("pvbox"));
-const VIDS=[["files/7-pitch/요요-시연영상-37초.mp4","files/7-pitch/poster.jpg","37초 · 손님 앱, 사장님 화면, 서버 데이터 흐름","MP4 · 2.7MB"],["files/7-pitch/요요-발표영상-2분-이름가림.mp4","files/7-pitch/poster-2m.jpg","2분 · 본선 발표 녹화, 이름 가림","MP4 · 5.6MB"]];
+const VIDS=[["files/7-pitch/요요-시연영상-37초.mp4","files/7-pitch/poster.jpg","37초 · 손님 앱, 사장님 화면, 서버 데이터 흐름","MP4 · 2.7MB"],["files/7-pitch/요요-발표영상-2분-이름가림.mp4","files/7-pitch/poster-2m.jpg","2분 · 본선 발표 녹화, 이름 가림","MP4 · 5.6MB"],["files/7-pitch/요요-발표영상-2분-원본.mp4","files/7-pitch/poster-2m-orig.jpg","2분 · 본선 발표 녹화 원본, 팀원 이름 포함","MP4 · 7.0MB"]];
 document.querySelectorAll(".vtabs button").forEach(b=>b.onclick=()=>{const v=VIDS[+b.dataset.v],el=$("pkvid");document.querySelectorAll(".vtabs button").forEach(x=>x.classList.toggle("on",x===b));el.pause();el.poster=v[1];el.src=v[0];$("vdesc").textContent=v[2];$("vdl").href=v[0];$("vdl").innerHTML=`영상 받기 <small>${v[3]}</small>`});
 let pk=1;const PKN=21;function pkGo(i){pk=(i+PKN-1)%PKN+1;const n=String(pk).padStart(2,"0");$("pkimg").src=`files/7-pitch/jpg/p-${n}.jpg`;$("pkimg").alt=`발표자료 ${pk}쪽`;$("pkn").textContent=`${pk} / ${PKN}`}
 $("pkprev").onclick=()=>pkGo(pk-1);$("pknext").onclick=()=>pkGo(pk+1);$("pkimg").onclick=()=>pkGo(pk+1);
