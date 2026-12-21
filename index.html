@@ -248,7 +248,7 @@ async function build(){
   label=name;
  }
  h=h.replace("</style>",".pill.filled{background:none;color:inherit;padding-left:0;padding-right:0}</style>");
- return {h,file:`요요-포트폴리오-${p.f}-${ver}-${label}.html`.replace(/[\\/:*?"<>|\s]+/g,"_")};
+ return {h,file:`yoyo-portfolio-${p.f}-${ver}.html`};
 }
 async function run(fn){$("mkmsg").textContent="만드는 중…";try{await fn(await build());return true}catch(e){$("mkmsg").textContent=e.message;return false}}
 $("mkhtml").onclick=()=>run(({h,file})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$("mkmsg").textContent=`${file} 을 받았습니다.`});
