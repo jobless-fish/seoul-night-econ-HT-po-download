@@ -4,6 +4,7 @@
 팀 전체와 역할 5개, 각각 어두운 · 밝은 버전의 9장 슬라이드와 문서 한 권이 있고, 이름 칸은 비워 두었습니다.
 
 - 페이지: https://jobless-fish.github.io/seoul-night-econ-HT-po-download/
+- 내 이름 넣어 만들기: 페이지의 "내 정보 넣어 내보내기"에서 담당과 이름을 적으면 채워진 PDF나 HTML을 바로 만듭니다. 적은 내용은 브라우저 밖으로 나가지 않습니다.
 - 쓰는 법: [사용 안내 PDF](files/00-사용%20안내.pdf)
 - 전체 받기: [yoyo-portfolio.zip](yoyo-portfolio.zip)
 
