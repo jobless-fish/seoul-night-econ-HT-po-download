@@ -86,117 +86,176 @@ dialog .nav button{font:inherit;font-weight:700;background:rgba(255,255,255,.12)
 #pvin{position:relative;overflow:hidden}
 #pv{position:absolute;top:0;left:0;width:1920px;border:0;transform-origin:0 0;pointer-events:none}
 @media (max-width:860px){.mk{grid-template-columns:1fr}.mkp{position:static;order:-1}}
+
+/* 한 화면 배치 */
+body.app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top{width:100%;max-width:1360px;margin:0 auto;padding:16px 24px 0;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:end}
+.top .tl{min-width:0}
+.top h1{font-size:28px;margin:6px 0 2px}
+.top .lead{font-size:14px;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .tag{font-size:12px;padding:3px 10px}
+.top .actions{margin:0}
+.top .btn{padding:9px 14px;font-size:14px}
+.views{grid-column:1/-1;display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:8px}
+.views button{font:inherit;font-weight:700;font-size:15px;padding:10px 14px;border:0;background:none;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.views button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--acc)}
+main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 24px 18px}
+.view{display:none;height:100%;min-height:0;gap:14px;padding:0}
+.form label{min-width:0}.form input,.form select{width:100%;min-width:0}
+.view.on{display:grid}
+.panel{padding:16px;border-radius:16px}
+#make{grid-template-columns:340px 1fr}
+.mkf{overflow:auto;display:flex;flex-direction:column}
+.mkf .form{gap:10px}
+.mkf .form.two{grid-template-columns:1fr 1fr;margin:0 0 10px;padding:0 0 10px;border:0}
+.mkf .form.two:first-child{border-bottom:1px solid var(--line)}
+.mkf .form .w{grid-column:1/-1}
+.form label{gap:4px;font-size:13px}
+.form input,.form select{padding:8px 10px;font-size:14px}
+.form input[type=file]{padding:5px;font-size:12px}
+.mkf .dl{margin-top:4px}
+#mkmsg{margin:6px 0 0;min-height:1.2em}
+.note{font-size:12.5px;margin:auto 0 0;line-height:1.5}
+.mkp{position:static;display:flex;flex-direction:column;min-height:0;padding:14px}
+.pvbox{flex:1;min-height:0;aspect-ratio:auto;overflow:hidden;background:none;display:flex;align-items:center;justify-content:center}
+.pvframe{position:relative;overflow:hidden;border-radius:8px;background:#888}
+#pvin{position:absolute;top:0;left:0;width:1920px;transform-origin:0 0;transition:transform .35s ease}
+#pv{position:static;display:block;width:1920px;transform:none}
+#slides .sl{display:flex;flex-direction:column;min-height:0;height:100%}
+#slides .ph{margin-bottom:10px}
+#slides .tabs{margin:0}
+#slides .tabs button{padding:7px 14px;font-size:14px}
+.herobox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.hero{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:16/9}
+.thumbs{max-width:900px;width:100%;margin:10px auto 0}
+#slides .dl{margin-top:12px;align-items:center}
+.pt{margin-right:auto;font-size:14px;color:var(--soft)}
+.pt b{color:var(--fg)}
+#docs{grid-template-columns:1fr 1fr;gap:28px;align-content:start;overflow:auto}
+#docs h2{font-size:20px}
+#docs .sub{margin-bottom:12px;font-size:14px}
+#docs .doc{grid-template-columns:1fr 1fr}
+#docs .steps{grid-template-columns:1fr;gap:8px}
+#docs .step{padding:12px 16px;border-radius:12px}
+#docs .step p{font-size:14px}
+#docs .rules{font-size:14px}
+.mt{margin-top:18px}
+@media (max-height:780px) and (min-width:861px){.top .lead{display:none}.top h1{font-size:24px;margin:4px 0 0}.top{padding-top:10px}.views button{padding:8px 14px}main{padding-top:10px;padding-bottom:12px}.mkf .form.two{margin-bottom:6px;padding-bottom:6px}.form label{gap:2px}}
+@media (max-width:860px){
+ body.app{height:auto;overflow:auto;display:block}
+ .top{grid-template-columns:1fr}.top .lead{white-space:normal}
+ .views{overflow-x:auto}.views button{white-space:nowrap;font-size:14px;padding:10px 10px}
+ .view.on{display:flex;flex-direction:column;height:auto}
+ #make .mkp{order:-1}
+ .pvbox{flex:none}
+ #docs{display:none}#docs.on{display:flex}
+ #docs .doc{grid-template-columns:1fr}
+}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-  <span class="tag">2026 서울 야간경제 해커톤 · 본선 진출</span>
-  <h1>요요 포트폴리오 자료</h1>
-  <p class="lead">밤 시간 빈 테이블을 근처 손님과 이어 주는 PWA, 요요를 만든 팀의 포트폴리오입니다. 팀 전체와 역할 5개, 각각 어두운 버전과 밝은 버전의 9장 슬라이드, 그리고 문서 한 권이 있습니다. 이름 칸은 비어 있으니 받아서 본인 내용으로 채워 쓰면 됩니다.</p>
-  <div class="actions">
-    <a class="btn main" href="yoyo-portfolio.zip" download="yoyo-portfolio.zip">전체 한 번에 받기 <small>ZIP · 약 50MB</small></a>
-    <a class="btn" href="files/00-사용 안내.pdf">사용 안내 PDF</a>
-    <a class="btn" href="#make">내 이름 넣어 만들기</a>
-    <a class="btn" href="#slides">슬라이드 보기</a>
-    
+<body class="app">
+<header class="top">
+  <div class="tl">
+    <span class="tag">2026 서울 야간경제 해커톤 · 본선 진출</span>
+    <h1>요요 포트폴리오 자료</h1>
+    <p class="lead">밤 시간 빈 테이블을 근처 손님과 이어 주는 PWA 요요의 포트폴리오. 팀 전체와 역할 5개, 어두운 · 밝은 버전 9장 슬라이드와 문서 한 권. 이름 칸은 비워 두었습니다.</p>
   </div>
+  <div class="actions">
+    <a class="btn main" href="yoyo-portfolio.zip" download="yoyo-portfolio.zip">전체 받기 <small>ZIP · 50MB</small></a>
+    <a class="btn" href="files/00-사용 안내.pdf">사용 안내 PDF</a>
+  </div>
+  <nav class="views" id="views">
+    <button type="button" data-view="make">내 이름 넣어 만들기</button>
+    <button type="button" data-view="slides">슬라이드 보기</button>
+    <button type="button" data-view="docs">문서 · 쓰는 법</button>
+  </nav>
 </header>
 
-<section id="make">
-  <h2>내 정보 넣어 내보내기</h2>
-  <p class="sub">담당과 버전을 고르고 정보를 적으면 미리보기에 바로 들어갑니다. 비워 둔 칸은 노란 칸으로 남으니 나중에 채우면 됩니다.</p>
-  <div class="mk">
-    <div class="panel mkf">
-      <div class="form two">
-        <label>담당<select id="mpart"></select></label>
-        <label>버전<select id="mver"><option value="dark">어두운</option><option value="light">밝은</option></select></label>
-      </div>
-      <div class="form" id="solo">
-        <label>이름<input data-ph="이름" data-go="0" autocomplete="name" placeholder="홍길동"></label>
-        <label>학력<span>학교 · 전공 · 졸업 연도</span><input data-ph="학교 · 전공 · 졸업 연도 입력" data-go="2"></label>
-        <label>이전 경력 · 활동<span>한 줄로</span><input data-ph="이전 경력 · 활동 입력" data-go="2"></label>
-        <label>사진<span>세로 4:5 비율이 잘 맞습니다</span><input id="f-photo" type="file" accept="image/*" data-go="2"></label>
-        <label>이메일<input data-ph="이메일" data-go="8" type="email" autocomplete="email"></label>
-        <label>연락처<input data-ph="연락처" data-go="8" type="tel" autocomplete="tel"></label>
-        <label>GitHub 주소<input data-ph="GitHub 주소" data-go="8" placeholder="github.com/아이디"></label>
-      </div>
-      <div class="form hide" id="team">
-        <label>PM · 통합 · 발표<input data-i="0" data-go="2"></label>
-        <label>프론트엔드<input data-i="1" data-go="2"></label>
-        <label>백엔드<input data-i="2" data-go="2"></label>
-        <label>데이터 · 인증 · DB<input data-i="3" data-go="2"></label>
-        <label>디자인 · UX/UI<input data-i="4" data-go="2"></label>
-      </div>
-      <div class="dl">
-        <button type="button" class="btn main" id="mkpdf">PDF로 저장</button>
-        <button type="button" class="btn" id="mkhtml">HTML로 받기</button>
-      </div>
-      <p id="mkmsg" role="status"></p>
-      <p class="note">적은 내용은 이 브라우저 안에서만 처리되고 어디로도 보내지지 않습니다. PDF로 저장할 때는 인쇄 창에서 대상 PDF로 저장, 여백 없음, 배경 그래픽 켜기를 고르세요.</p>
+<main>
+<section class="view" id="make">
+  <div class="panel mkf">
+    <div class="form two">
+      <label>담당<select id="mpart"></select></label>
+      <label>버전<select id="mver"><option value="dark">어두운</option><option value="light">밝은</option></select></label>
     </div>
-    <div class="panel mkp">
-      <div class="pvbar"><b>미리보기</b><div class="pvn" id="pvn"></div></div>
-      <div class="pvbox" id="pvbox"><div id="pvin"><iframe id="pv" title="슬라이드 미리보기" scrolling="no"></iframe></div></div>
+    <div class="form two" id="solo">
+      <label>이름<input data-ph="이름" data-go="0" autocomplete="name" placeholder="홍길동"></label>
+      <label>사진<input id="f-photo" type="file" accept="image/*" data-go="2" title="세로 4:5 비율이 잘 맞습니다"></label>
+      <label>학력<input data-ph="학교 · 전공 · 졸업 연도 입력" data-go="2" placeholder="학교 · 전공 · 연도"></label>
+      <label>이전 경력 · 활동<input data-ph="이전 경력 · 활동 입력" data-go="2" placeholder="한 줄로"></label>
+      <label>이메일<input data-ph="이메일" data-go="8" type="email" autocomplete="email"></label>
+      <label>연락처<input data-ph="연락처" data-go="8" type="tel" autocomplete="tel"></label>
+      <label class="w">GitHub 주소<input data-ph="GitHub 주소" data-go="8" placeholder="github.com/아이디"></label>
     </div>
+    <div class="form two hide" id="team">
+      <label class="w">PM · 통합 · 발표<input data-i="0" data-go="2"></label>
+      <label class="w">프론트엔드<input data-i="1" data-go="2"></label>
+      <label class="w">백엔드<input data-i="2" data-go="2"></label>
+      <label class="w">데이터 · 인증 · DB<input data-i="3" data-go="2"></label>
+      <label class="w">디자인 · UX/UI<input data-i="4" data-go="2"></label>
+    </div>
+    <div class="dl">
+      <button type="button" class="btn main" id="mkpdf">PDF로 저장</button>
+      <button type="button" class="btn" id="mkhtml">HTML로 받기</button>
+    </div>
+    <p id="mkmsg" role="status"></p>
+    <p class="note">비운 칸은 노란 칸으로 남습니다. 적은 내용은 브라우저 밖으로 나가지 않습니다. PDF는 인쇄 창에서 PDF로 저장, 여백 없음, 배경 그래픽 켜기.</p>
+  </div>
+  <div class="panel mkp">
+    <div class="pvbar"><b>미리보기</b><div class="pvn" id="pvn"></div></div>
+    <div class="pvbox" id="pvbox"><div class="pvframe" id="pvframe"><div id="pvin"><iframe id="pv" title="슬라이드 미리보기" scrolling="no" tabindex="-1"></iframe></div></div></div>
   </div>
 </section>
 
-<section id="guide">
-  <h2>3단계로 쓰기</h2>
-  <p class="sub">자세한 내용과 AI에게 맡길 때 복사해 쓰는 요청 문장은 <a href="files/00-사용 안내.pdf">사용 안내</a>에 있습니다.</p>
-  <div class="steps">
-    <div class="step"><b>1 · 고르기</b><p>내 역할과 어두운 · 밝은 버전을 고릅니다.</p></div>
-    <div class="step"><b>2 · 채우기</b><p>위 내 정보 넣어 내보내기에서 바로 채우거나, HTML 원본을 받아 노란 【…】 칸에 이름, 사진, 학력, 경력, 연락처를 넣고 내가 한 일로 문장을 다듬습니다.</p></div>
-    <div class="step"><b>3 · 내보내기</b><p>브라우저에서 열고 인쇄 &gt; PDF로 저장합니다. 노란 배경은 지우고 냅니다. 바로 낼 거라면 PDF를 그대로 써도 됩니다.</p></div>
-  </div>
-</section>
-
-<section id="slides">
-  <h2>슬라이드</h2>
-  <p class="sub">9장 구성: 표지, 목차, 소개, 핵심역량, 프로젝트 경험, 기술 아키텍처, 워크플로우, 지원동기, 연락처. 이미지를 누르면 크게 볼 수 있습니다.</p>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="panel">
+<section class="view" id="slides">
+  <div class="panel sl">
     <div class="ph">
-      <div><h3 id="pt"></h3><p id="pd"></p></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
       <div class="seg" id="seg">
         <button type="button" data-v="dark" aria-pressed="true">어두운</button>
         <button type="button" data-v="light" aria-pressed="false">밝은</button>
       </div>
     </div>
-    <img class="hero" id="hero" alt="">
+    <div class="herobox"><img class="hero" id="hero" alt=""></div>
     <div class="thumbs" id="thumbs"></div>
     <div class="dl">
+      <span class="pt"><b id="pt"></b> <span id="pd"></span></span>
       <a class="btn main" id="dpdf" download>PDF 받기 <small>9쪽</small></a>
-      <a class="btn" id="dhtml" download="portfolio.html">고쳐 쓰는 HTML 원본</a>
-      <a class="btn" id="dshot" download="shot.jpg">프로젝트 화면 이미지 <small>HTML과 같은 폴더에</small></a>
+      <a class="btn" id="dhtml" download="portfolio.html">HTML 원본</a>
+      <a class="btn" id="dshot" download="shot.jpg">프로젝트 화면 이미지</a>
     </div>
   </div>
 </section>
 
-<section id="document">
-  <h2>문서 포트폴리오</h2>
-  <p class="sub">사용 안내, 팀 전체, 기술 아키텍처 · 워크플로우, 역할별 5개를 한 파일에 담았습니다.</p>
-  <div class="doc">
-    <a href="files/6-document/요요 포트폴리오 자료.pdf"><span class="ext">PDF</span><b>바로 읽기 · 보내기</b><span>28쪽</span></a>
-    <a href="files/6-document/요요 포트폴리오 자료.docx" download><span class="ext">WORD</span><b>고쳐 쓰기</b><span>워드나 구글 문서에서 열기</span></a>
-    <a href="files/6-document/요요 포트폴리오 자료.md" download><span class="ext">MARKDOWN</span><b>AI에게 첨부하기</b><span>내용만 담은 텍스트</span></a>
-    <a href="files/00-사용 안내.md" download><span class="ext">MARKDOWN</span><b>사용 안내</b><span>요청 문장을 복사하기 쉬운 형식</span></a>
+<section class="view" id="docs">
+  <div class="col">
+    <h2>문서 포트폴리오</h2>
+    <p class="sub">사용 안내, 팀 전체, 기술 아키텍처 · 워크플로우, 역할별 5개를 한 파일에 담았습니다.</p>
+    <div class="doc">
+      <a href="files/6-document/요요 포트폴리오 자료.pdf"><span class="ext">PDF</span><b>바로 읽기 · 보내기</b><span>28쪽</span></a>
+      <a href="files/6-document/요요 포트폴리오 자료.docx" download><span class="ext">WORD</span><b>고쳐 쓰기</b><span>워드나 구글 문서에서 열기</span></a>
+      <a href="files/6-document/요요 포트폴리오 자료.md" download><span class="ext">MARKDOWN</span><b>AI에게 첨부하기</b><span>내용만 담은 텍스트</span></a>
+      <a href="files/00-사용 안내.md" download><span class="ext">MARKDOWN</span><b>사용 안내</b><span>요청 문장을 복사하기 쉬운 형식</span></a>
+    </div>
+  </div>
+  <div class="col">
+    <h2>3단계로 쓰기</h2>
+    <div class="steps">
+      <div class="step"><b>1 · 고르기</b><p>내 역할과 어두운 · 밝은 버전을 고릅니다.</p></div>
+      <div class="step"><b>2 · 채우기</b><p>내 이름 넣어 만들기에서 바로 채우거나, HTML 원본의 노란 【…】 칸을 고치고 내가 한 일로 문장을 다듬습니다.</p></div>
+      <div class="step"><b>3 · 내보내기</b><p>PDF로 저장합니다. 노란 배경이 남아 있지 않은지 확인하고 냅니다.</p></div>
+    </div>
+    <h2 class="mt">꼭 지킬 것</h2>
+    <ul class="rules">
+      <li>결과는 <b>본선 진출</b>로만 씁니다. 수상으로 바꾸지 않습니다.</li>
+      <li>숫자는 기록에 있는 것만 씁니다. 가정이나 추정은 그렇다고 적습니다.</li>
+      <li>팀 작업과 내가 한 일을 나눠서 씁니다.</li>
+      <li>API 키나 접속 주소 같은 비밀값은 어디에도 넣지 않습니다.</li>
+    </ul>
+    <p class="sub mt">AI에게 맡길 때 복사해 쓰는 요청 문장은 <a href="files/00-사용 안내.pdf">사용 안내</a>에 있습니다.</p>
   </div>
 </section>
-
-<section id="rules">
-  <h2>꼭 지킬 것</h2>
-  <ul class="rules">
-    <li>결과는 <b>본선 진출</b>로만 씁니다. 수상으로 바꾸지 않습니다.</li>
-    <li>숫자는 기록에 있는 것만 씁니다. 가정이나 추정은 그렇다고 적습니다.</li>
-    <li>팀 작업과 내가 한 일을 나눠서 씁니다.</li>
-    <li>API 키나 접속 주소 같은 비밀값은 어디에도 넣지 않습니다.</li>
-  </ul>
-</section>
-
-<footer>요요 · 2026 서울 야간경제 해커톤 본선 진출. 자료는 팀원 누구나 고쳐 쓸 수 있도록 이름을 비워 두었습니다.</footer>
-</div>
+</main>
 
 <dialog id="lb">
   <img id="lbimg" alt="">
@@ -249,12 +308,16 @@ P.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textConte
 NAMES.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.textContent=i+1;b.title=n;b.onclick=()=>goSlide(i);$("pvn").append(b)});
 let mk={key:"",dir:"",photo:null},pvDoc=null,loadTok=0;
 const isTeam=()=>P[+$("mpart").value].k==="0-team";
-function scale(){return $("pvbox").clientWidth/1920}
-function fit(){const sc=scale(),h=9*SLH+8*GAP;$("pv").style.transform=`scale(${sc})`;$("pv").style.height=h+"px";$("pvin").style.height=h*sc+"px"}
-function goSlide(i){$("pvbox").scrollTop=i*(SLH+GAP)*scale();mark(i)}
+let pvIdx=0,pvSc=0.3;
+function fit(){const b=$("pvbox"),w=Math.min(b.clientWidth,b.clientHeight*16/9)||b.clientWidth;pvSc=w/1920;$("pvframe").style.width=w+"px";$("pvframe").style.height=w*9/16+"px";$("pv").style.height=(9*SLH+8*GAP)+"px";place()}
+function place(){$("pvin").style.transform=`scale(${pvSc}) translateY(${-pvIdx*(SLH+GAP)}px)`}
+function goSlide(i){pvIdx=Math.max(0,Math.min(8,i));place();mark(pvIdx)}
 function mark(i){$("pvn").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i))}
-$("pvbox").addEventListener("scroll",()=>mark(Math.round($("pvbox").scrollTop/((SLH+GAP)*scale()))));
+let wheelT=0;$("pvbox").addEventListener("wheel",e=>{e.preventDefault();const t=Date.now();if(t-wheelT<350||Math.abs(e.deltaY)<8)return;wheelT=t;goSlide(pvIdx+(e.deltaY>0?1:-1))},{passive:false});
 new ResizeObserver(fit).observe($("pvbox"));
+function showView(id,init){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===id));if(!init&&location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);if(id==="make")fit()}
+document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+showView(["make","slides","docs"].includes(location.hash.slice(1))?location.hash.slice(1):"make",true);
 async function loadDeck(){
  const p=P[+$("mpart").value],ver=$("mver").value,key=p.k+"/"+ver;
  $("solo").classList.toggle("hide",isTeam());$("team").classList.toggle("hide",!isTeam());
