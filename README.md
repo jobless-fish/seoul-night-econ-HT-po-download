@@ -17,7 +17,7 @@
 | `files/4-data` | 데이터 · 인증 · DB |
 | `files/5-design` | 디자인 · UX/UI · 대시보드 |
 | `files/6-document` | 문서 포트폴리오 PDF · Word · Markdown |
-| `files/7-pitch` | 본선 제출용 발표자료 PDF 21쪽, 시연영상 MP4 |
+| `files/7-pitch` | 본선 제출용 발표자료 PDF 21쪽, 시연영상 37초 MP4, 이름 가린 2분 발표영상 MP4 |
 
 각 역할 폴더의 `dark` · `light` 안에 PDF, 슬라이드 이미지 `jpg/01~09.jpg`, 고쳐 쓰는 원본 `portfolio.html`이 있습니다.
 `portfolio.html`은 `shot.jpg`와 같은 폴더에 두고 브라우저에서 열어 노란 칸을 채운 뒤 인쇄 > PDF로 저장합니다.
