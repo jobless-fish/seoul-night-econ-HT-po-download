@@ -131,14 +131,6 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
 #slides .dl{margin-top:12px;align-items:center}
 .pt{margin-right:auto;font-size:14px;color:var(--soft)}
 .pt b{color:var(--fg)}
-#docs{grid-template-columns:1fr 1fr;gap:28px;align-content:start;overflow:auto}
-#docs h2{font-size:20px}
-#docs .sub{margin-bottom:12px;font-size:14px}
-#docs .doc{grid-template-columns:1fr 1fr}
-#docs .steps{grid-template-columns:1fr;gap:8px}
-#docs .step{padding:12px 16px;border-radius:12px}
-#docs .step p{font-size:14px}
-#docs .rules{font-size:14px}
 .mt{margin-top:18px}
 @media (max-height:780px) and (min-width:861px){.top .lead{display:none}.top h1{font-size:24px;margin:4px 0 0}.top{padding-top:10px}.views button{padding:8px 14px}main{padding-top:10px;padding-bottom:12px}.mkf .form.two{margin-bottom:6px;padding-bottom:6px}.form label{gap:2px}}
 @media (max-width:860px){
@@ -149,13 +141,12 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
  #make .mkp{order:-1}
  .pvbox{flex:none}
  #docs{display:none}#docs.on{display:flex}
- #docs .doc{grid-template-columns:1fr}
 }
 
 #pitch{grid-template-columns:1.35fr 1fr}
 .pk{display:flex;flex-direction:column;min-height:0}
 .pkh{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
-.vtabs{display:flex;gap:6px;margin-bottom:10px}.vtabs button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;cursor:pointer}.vtabs button.on{background:var(--fg);color:var(--bg);border-color:transparent}
+.vtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.vtabs button{white-space:nowrap;font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;cursor:pointer}.vtabs button.on{background:var(--fg);color:var(--bg);border-color:transparent}
 .pkh b{font-size:17px}.pkh span{color:var(--soft);font-size:13px}
 #pkvid{max-width:100%;max-height:100%;border-radius:10px;background:#000;display:block}
 .thumbs.t10{grid-template-columns:repeat(10,1fr);max-width:none;gap:6px}
@@ -164,6 +155,41 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
 .pgnav button{font:inherit;padding:7px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
 #pkimg{cursor:pointer}
 @media (max-width:860px){#pitch{display:none}#pitch.on{display:flex}}
+
+/* 토글 */
+.tgl{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--soft);cursor:pointer;user-select:none}
+.tgl input{position:absolute;opacity:0;width:1px;height:1px}
+.tgl i{position:relative;width:42px;height:24px;border-radius:999px;background:var(--fg);transition:background .2s}
+.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--bg);transition:transform .2s}
+.tgl input:checked+i{background:var(--line)}.tgl input:checked+i::after{transform:translateX(18px);background:var(--fg)}
+.tgl input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.tgl span:first-child{color:var(--fg)}.tgl:has(input:checked) span:first-child{color:var(--soft)}.tgl:has(input:checked) span:last-child{color:var(--fg)}
+.tglw{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;min-width:0}.form .tglw .tgl{flex-direction:row;align-items:center;gap:8px;font-size:14px;min-height:36px}
+/* 문서 · 쓰는 법 */
+#docs{grid-template-columns:260px 1fr}
+.pgbox{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pgbox img{display:block;width:100%;max-width:900px;margin:0 auto;cursor:pointer}
+.dlist{display:flex;flex-direction:column;min-height:0}
+.dbtns{display:flex;flex-direction:column;gap:5px;overflow:auto;min-height:0}
+.dbtns button{font:inherit;text-align:left;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;font-weight:700;font-size:14px}
+.dbtns button small{color:var(--soft);font-weight:500;font-size:12.5px}
+.dbtns button[aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}.dbtns button[aria-selected=true] small{color:var(--bg);opacity:.75}
+.dbtns .sep{font-size:12px;color:var(--soft);font-weight:700;margin:6px 2px 0}
+.dlist .dl{margin-top:auto;padding-top:12px}
+.hero.page{aspect-ratio:auto;object-fit:contain;cursor:pointer;background:#fff}
+#docs .pk .dl,#pitch .dl{margin-top:10px}
+#guide{grid-template-columns:1fr 1fr}
+.mdv,.gd{display:flex;flex-direction:column;min-height:0}
+.mdbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.mdbar select{flex:1;min-width:0;font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px;cursor:pointer;font-family:inherit;color:var(--fg)}.btn.sm.main{color:#fff}
+#mdtxt,#gprompt{margin:0;flex:1;min-height:0;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13px;line-height:1.65;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.gf{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.gf .w{grid-column:span 2}
+#gprompt{font-family:inherit;font-size:14px;margin-bottom:10px}
+#gprompt mark{background:var(--accbg);color:var(--acc);border-radius:4px;padding:0 2px}
+.gh{margin-right:auto;font-size:12.5px;color:var(--soft)}
+#guide .note{margin-top:8px}
+@media (max-width:860px){.dbtns{flex-direction:row;flex-wrap:wrap}.dbtns .sep{display:none}.dbtns button{gap:6px}.pgbox{flex:none;max-height:75vh}#docs,#guide{display:none}#docs.on,#guide.on{display:flex}.gf{grid-template-columns:1fr 1fr}.gf .w{grid-column:1/-1}#mdtxt{max-height:60vh}#gprompt{min-height:180px}.hero.page{max-height:none}}
 </style>
 </head>
 <body class="app">
@@ -174,14 +200,15 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
     <p class="lead">밤 시간 빈 테이블을 근처 손님과 이어 주는 PWA 요요의 포트폴리오. 팀 전체와 역할 5개, 어두운 · 밝은 버전 9장 슬라이드, 문서, 발표자료와 시연영상. 이름 칸은 비워 두었습니다.</p>
   </div>
   <div class="actions">
-    <a class="btn main" href="yoyo-portfolio.zip" download="yoyo-portfolio.zip">전체 받기 <small>ZIP · 63MB</small></a>
+    <a class="btn main" href="yoyo-portfolio.zip" download="yoyo-portfolio.zip">전체 받기 <small>ZIP · 64MB</small></a>
     <a class="btn" href="files/00-사용 안내.pdf">사용 안내 PDF</a>
   </div>
   <nav class="views" id="views">
     <button type="button" data-view="make">내 이름 넣어 만들기</button>
     <button type="button" data-view="slides">슬라이드 보기</button>
     <button type="button" data-view="pitch">발표 · 시연영상</button>
-    <button type="button" data-view="docs">문서 · 쓰는 법</button>
+    <button type="button" data-view="docs">문서</button>
+    <button type="button" data-view="guide">쓰는 법</button>
   </nav>
 </header>
 
@@ -190,7 +217,7 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
   <div class="panel mkf">
     <div class="form two">
       <label>담당<select id="mpart"></select></label>
-      <label>버전<select id="mver"><option value="dark">어두운</option><option value="light">밝은</option></select></label>
+      <div class="tglw"><span class="tlab">버전</span><label class="tgl"><span>어두운</span><input type="checkbox" id="mver" role="switch" aria-label="밝은 버전"><i></i><span>밝은</span></label></div>
     </div>
     <div class="form two" id="solo">
       <label>이름<input data-ph="이름" data-go="0" autocomplete="name" placeholder="홍길동"></label>
@@ -225,10 +252,7 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
   <div class="panel sl">
     <div class="ph">
       <div class="tabs" role="tablist" id="tabs"></div>
-      <div class="seg" id="seg">
-        <button type="button" data-v="dark" aria-pressed="true">어두운</button>
-        <button type="button" data-v="light" aria-pressed="false">밝은</button>
-      </div>
+      <label class="tgl"><span>어두운</span><input type="checkbox" id="sver" role="switch" aria-label="밝은 버전"><i></i><span>밝은</span></label>
     </div>
     <div class="herobox"><img class="hero" id="hero" alt=""></div>
     <div class="thumbs" id="thumbs"></div>
@@ -263,31 +287,46 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
 </section>
 
 <section class="view" id="docs">
-  <div class="col">
-    <h2>문서 포트폴리오</h2>
-    <p class="sub">사용 안내, 팀 전체, 기술 아키텍처 · 워크플로우, 역할별 5개를 한 파일에 담았습니다.</p>
-    <div class="doc">
-      <a href="files/6-document/요요 포트폴리오 자료.pdf"><span class="ext">PDF</span><b>바로 읽기 · 보내기</b><span>28쪽</span></a>
-      <a href="files/6-document/요요 포트폴리오 자료.docx" download><span class="ext">WORD</span><b>고쳐 쓰기</b><span>워드나 구글 문서에서 열기</span></a>
-      <a href="files/6-document/요요 포트폴리오 자료.md" download><span class="ext">MARKDOWN</span><b>AI에게 첨부하기</b><span>내용만 담은 텍스트</span></a>
-      <a href="files/00-사용 안내.md" download><span class="ext">MARKDOWN</span><b>사용 안내</b><span>요청 문장을 복사하기 쉬운 형식</span></a>
+  <div class="panel dlist">
+    <div class="pkh"><b>문서</b><span>쪽을 넘겨 읽고 PDF로 받습니다</span></div>
+    <div class="dbtns" id="dbtns" role="tablist"></div>
+    <div class="dl">
+      <a class="btn" href="files/6-document/요요 포트폴리오 자료.docx" download>전체 Word <small>고쳐 쓰기</small></a>
     </div>
   </div>
-  <div class="col">
-    <h2>3단계로 쓰기</h2>
-    <div class="steps">
-      <div class="step"><b>1 · 고르기</b><p>내 역할과 어두운 · 밝은 버전을 고릅니다.</p></div>
-      <div class="step"><b>2 · 채우기</b><p>내 이름 넣어 만들기에서 바로 채우거나, HTML 원본의 노란 【…】 칸을 고치고 내가 한 일로 문장을 다듬습니다.</p></div>
-      <div class="step"><b>3 · 내보내기</b><p>PDF로 저장합니다. 노란 배경이 남아 있지 않은지 확인하고 냅니다.</p></div>
+  <div class="panel pk">
+    <div class="pkh"><b id="dt">전체</b><span id="dd"></span></div>
+    <div class="pgbox" id="dbox" tabindex="0"><img id="dimg" alt="" src="files/6-document/jpg/d-01.jpg"></div>
+    <div class="pgnav"><button type="button" id="dprev" aria-label="이전 쪽">이전</button><span id="dn">1 / 28</span><button type="button" id="dnext" aria-label="다음 쪽">다음</button></div>
+    <div class="dl">
+      <a class="btn main" id="dpdfb" href="#" download>PDF 받기 <small id="dps"></small></a>
+      <a class="btn" id="dopen" href="#" target="_blank" rel="noopener">새 탭에서 보기</a>
+      <a class="btn" id="dmd" href="#" download>MD 받기</a>
     </div>
-    <h2 class="mt">꼭 지킬 것</h2>
-    <ul class="rules">
-      <li>결과는 <b>본선 진출</b>로만 씁니다. 수상으로 바꾸지 않습니다.</li>
-      <li>숫자는 기록에 있는 것만 씁니다. 가정이나 추정은 그렇다고 적습니다.</li>
-      <li>팀 작업과 내가 한 일을 나눠서 씁니다.</li>
-      <li>API 키나 접속 주소 같은 비밀값은 어디에도 넣지 않습니다.</li>
-    </ul>
-    <p class="sub mt">AI에게 맡길 때 복사해 쓰는 요청 문장은 <a href="files/00-사용 안내.pdf">사용 안내</a>에 있습니다.</p>
+  </div>
+</section>
+
+<section class="view" id="guide">
+  <div class="panel mdv">
+    <div class="pkh"><b>MD 파일</b><span>AI에게 첨부하는 텍스트 원본</span></div>
+    <div class="mdbar"><select id="mdsel" aria-label="MD 파일 고르기"></select><a class="btn sm" id="mddl" href="#" download>받기</a><button type="button" class="btn sm" id="mdcp">내용 복사</button></div>
+    <pre id="mdtxt" tabindex="0">불러오는 중…</pre>
+  </div>
+  <div class="panel gd">
+    <div class="pkh"><b>내 것으로 바꾸기</b><span>적는 대로 아래 요청 문장이 바뀝니다</span></div>
+    <div class="form gf">
+      <label>내 역할<select id="g-role"><option value="PM">PM</option><option value="프론트엔드">프론트엔드</option><option value="백엔드">백엔드</option><option value="데이터">데이터</option><option value="디자인">디자인</option></select></label>
+      <label>이름<input id="g-name" placeholder="홍길동"></label>
+      <label>연락처 · 이메일<input id="g-contact"></label>
+      <label>GitHub 주소<input id="g-gh"></label>
+      <label class="w">내가 실제로 한 일<input id="g-did" placeholder="예: 지도 화면, 실시간 알림 연결"></label>
+      <label>지원 회사 · 직무<input id="g-job"></label>
+      <label>글자 수<input id="g-len" placeholder="700"></label>
+    </div>
+    <div class="vtabs" id="gtabs"></div>
+    <pre id="gprompt"></pre>
+    <div class="mdbar"><span class="gh" id="ghint"></span><button type="button" class="btn sm main" id="gcp">요청 문장 복사</button></div>
+    <p class="note">왼쪽 MD를 받아 AI 대화창에 첨부하고, 복사한 문장을 붙여 넣습니다. 결과는 본선 진출로만 쓰고, 문서에 없는 숫자나 성과는 넣지 않습니다. 적은 내용은 이 브라우저 밖으로 보내지 않습니다.</p>
   </div>
 </section>
 </main>
@@ -312,12 +351,12 @@ const $=id=>document.getElementById(id);
 const base=()=>`files/${P[cur].k}/${v}/`;
 const img=i=>`${base()}jpg/${String(i+1).padStart(2,"0")}.jpg`;
 P.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=p.t;b.onclick=()=>{cur=i;idx=0;render()};$("tabs").append(b)});
-$("seg").querySelectorAll("button").forEach(b=>b.onclick=()=>{v=b.dataset.v;render()});
+$("sver").onchange=()=>{v=$("sver").checked?"light":"dark";render()};
 function show(i){idx=i;$("hero").src=img(i);$("hero").alt=`${P[cur].t} ${NAMES[i]} 슬라이드`;$("thumbs").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i))}
 function render(){
  const p=P[cur];
  $("tabs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-selected",i===cur));
- $("seg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+
  $("pt").textContent=`${p.t} · ${v==="dark"?"어두운":"밝은"} 버전`;$("pd").textContent=p.d;
  const th=$("thumbs");th.innerHTML="";
  NAMES.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.title=n;b.innerHTML=`<img loading="lazy" alt="${n}" src="${img(i)}">`;b.onclick=()=>show(i);th.append(b)});
@@ -357,9 +396,9 @@ $("pkprev").onclick=()=>pkGo(pk-1);$("pknext").onclick=()=>pkGo(pk+1);$("pkimg")
 document.addEventListener("keydown",e=>{if(!$("pitch").classList.contains("on")||e.target.closest("input,select,textarea"))return;if(e.key==="ArrowRight")pkGo(pk+1);if(e.key==="ArrowLeft")pkGo(pk-1)});
 function showView(id,init){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===id));if(!init&&location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);if(id==="make")fit()}
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
-showView(["make","slides","pitch","docs"].includes(location.hash.slice(1))?location.hash.slice(1):"make",true);
+showView(["make","slides","pitch","docs","guide"].includes(location.hash.slice(1))?location.hash.slice(1):"make",true);
 async function loadDeck(){
- const p=P[+$("mpart").value],ver=$("mver").value,key=p.k+"/"+ver;
+ const p=P[+$("mpart").value],ver=($("mver").checked?"light":"dark"),key=p.k+"/"+ver;
  $("solo").classList.toggle("hide",isTeam());$("team").classList.toggle("hide",!isTeam());
  if(key===mk.key)return;mk.key=key;mk.dir=`files/${key}/`;
  const tok=++loadTok;
@@ -391,11 +430,51 @@ async function exportHtml(){
  const shot=await toData(await (await fetch(mk.dir+"shot.jpg")).blob());
  let h="<!DOCTYPE html>\n"+pvDoc.documentElement.outerHTML;
  h=h.replace(/<base [^>]*>/,"").replace("section{margin:0 0 24px!important}body{background:#888!important;margin:0}","").split('src="shot.jpg"').join(`src="${shot}"`).replace(/ data-ph="[^"]*"/g,"");
- return {h,file:`yoyo-portfolio-${P[+$("mpart").value].f}-${$("mver").value}.html`};
+ return {h,file:`yoyo-portfolio-${P[+$("mpart").value].f}-${($("mver").checked?"light":"dark")}.html`};
 }
 async function run(fn){$("mkmsg").textContent="만드는 중…";try{await fn(await exportHtml());return true}catch(e){$("mkmsg").textContent=e.message;return false}}
 $("mkhtml").onclick=()=>run(({h,file})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$("mkmsg").textContent=`${file} 을 받았습니다.`});
 $("mkpdf").onclick=()=>{const w=window.open("","_blank");run(({h})=>{if(!w)throw new Error("팝업이 막혔습니다. 팝업을 허용하거나 HTML로 받아 열어 인쇄하세요.");w.document.open();w.document.write(h);w.document.close();const go=()=>w.document.fonts.ready.then(()=>setTimeout(()=>{w.focus();w.print()},400));w.document.readyState==="complete"?go():w.addEventListener("load",go);$("mkmsg").textContent="새 창에서 인쇄 창이 열립니다.";}).then(ok=>{if(!ok&&w)w.close()})};
+/* 문서 */
+const DOCS=[["전체","요요 포트폴리오 자료.pdf","요요 포트폴리오 자료.md",1,28,"팀 전체부터 역할별까지 한 파일"],null,["사용 안내","parts/요요-문서-사용안내.pdf","parts/요요-문서-사용안내.md",1,3,"자료 구성과 AI 요청 문장"],["팀 전체","parts/요요-문서-팀전체.pdf","parts/요요-문서-팀전체.md",4,8,"프로젝트 소개, 성과, 일한 방식"],["기술 아키텍처 · 워크플로우","parts/요요-문서-기술아키텍처.pdf","parts/요요-문서-기술아키텍처.md",9,17,"구조, 매칭 흐름, 개발 · 배포"],["PM","parts/요요-문서-PM.pdf","parts/요요-문서-PM.md",19,20,"PM · 통합 · 발표"],["프론트엔드","parts/요요-문서-프론트엔드.pdf","parts/요요-문서-프론트엔드.md",21,22,"손님 · 사장님 화면, 지도"],["백엔드","parts/요요-문서-백엔드.pdf","parts/요요-문서-백엔드.md",23,24,"매칭 서버, 실시간 연결, 배포"],["데이터","parts/요요-문서-데이터.pdf","parts/요요-문서-데이터.md",25,26,"데이터 · 인증 · DB"],["디자인","parts/요요-문서-디자인.pdf","parts/요요-문서-디자인.md",27,28,"디자인 · UX/UI · 대시보드"]];
+const DD="files/6-document/";let dc=0,dp=0;
+DOCS.forEach((d,i)=>{if(!d){const t=document.createElement("div");t.className="sep";t.textContent="파트별";$("dbtns").append(t);return}const b=document.createElement("button");b.type="button";b.role="tab";b.innerHTML=`${d[0]}<small>${d[4]-d[3]+1}쪽</small>`;b.dataset.i=i;b.title=d[5];b.onclick=()=>{dc=i;dp=0;dRender()};$("dbtns").append(b)});
+function dRender(){const d=DOCS[dc],n=d[4]-d[3]+1;dp=(dp+n)%n;const g=d[3]+dp;
+ $("dbtns").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.i===dc));
+ $("dbox").scrollTop=0;$("dimg").src=`${DD}jpg/d-${String(g).padStart(2,"0")}.jpg`;$("dimg").alt=`${d[0]} ${dp+1}쪽`;$("dn").textContent=`${dp+1} / ${n}`;
+ $("dt").textContent=d[0];$("dd").textContent=d[5];$("dps").textContent=`${n}쪽`;
+ $("dpdfb").href=DD+d[1];$("dopen").href=`${DD}${d[1]}#page=${dp+1}`;$("dmd").href=DD+d[2]}
+$("dprev").onclick=()=>{dp--;dRender()};$("dnext").onclick=()=>{dp++;dRender()};$("dopen").title="PDF를 브라우저에서 엽니다";
+document.addEventListener("keydown",e=>{if(!$("docs").classList.contains("on")||e.target.closest("input,select,textarea"))return;if(e.key==="ArrowRight"){dp++;dRender()}if(e.key==="ArrowLeft"){dp--;dRender()}});
+dRender();
+/* 쓰는 법 */
+const MDS=DOCS.filter(Boolean);
+MDS.forEach((d,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${d[2].split("/").pop()} · ${d[0]}`;$("mdsel").append(o)});
+let mdTok=0;async function mdLoad(){const d=MDS[+$("mdsel").value],t=++mdTok;$("mddl").href=DD+d[2];$("mdtxt").textContent="불러오는 중…";try{const x=await (await fetch(DD+d[2])).text();if(t===mdTok){$("mdtxt").textContent=x;$("mdtxt").scrollTop=0}}catch(e){$("mdtxt").textContent="불러오지 못했습니다. 받기로 내려받아 열어 주세요."}}
+$("mdsel").onchange=mdLoad;
+$("mdcp").onclick=async()=>{try{await navigator.clipboard.writeText($("mdtxt").textContent);$("mdcp").textContent="복사했습니다"}catch(e){$("mdcp").textContent="복사 안 됨"}setTimeout(()=>$("mdcp").textContent="내용 복사",1500)};
+const GP=[
+ ["노란 칸 채우기",f=>`첨부한 '${f.md}'는 해커톤 프로젝트 '요요'의 내 포트폴리오 문서야. 【】로 표시된 칸을 아래 정보로 채워 줘.\n이름: ${f.name} / 연락처: ${f.contact} / GitHub: ${f.gh}\n정보가 없는 칸은 그대로 두고, 다른 문구와 숫자는 바꾸지 마. 마지막에 바꾼 칸 목록을 보여 줘.`,"md"],
+ ["내가 한 일로 다듬기",f=>`첨부한 '${f.md}'를 내 실제 작업에 맞게 고쳐 줘.\n내가 한 일: ${f.did}\n이 목록에 없는 일은 '담당한 일'에서 지우고, 문서에 없는 수치나 성과는 만들지 마. 결과는 '본선 진출'로만 써. 마지막에 지운 줄과 바꾼 줄을 보여 줘.`,"md"],
+ ["지원서 · 자기소개",f=>`첨부한 '${f.md}'와 '요요-문서-팀전체.md'만 근거로 ${f.job} 지원용 자기소개를 ${f.len}자 안팎으로 써 줘.\n내 역할: ${f.role} / 내가 한 일: ${f.did}\n문서에 있는 사실과 숫자만 쓰고, 없는 내용은 '확인 필요'로 표시해. 결과는 '본선 진출'로만 써.`,"md+team"],
+ ["면접 준비",f=>`첨부한 '요요-문서-기술아키텍처.md'와 '${f.md}'를 보고 ${f.role} 직무 면접에서 나올 만한 질문 10개와 답을 써 줘.\n내가 한 일: ${f.did}\n답은 문서 내용을 근거로만 쓰고, 문서에 없는 건 '확인 필요'라고 적어.`,"arch"],
+ ["슬라이드 문구",f=>`첨부한 portfolio.html은 '요요' 포트폴리오 슬라이드야. 내 역할은 ${f.role}. 【】로 표시된 칸을 채워 줘.\n이름: ${f.name} / 이메일 · 연락처: ${f.contact} / GitHub: ${f.gh}\n레이아웃, 다른 문구, 숫자는 바꾸지 마. 노란 배경 스타일은 지워 줘. 마지막에 바꾼 칸 목록을 보여 줘.`,"html"]];
+const GH={md:f=>`첨부: ${f}`,"md+team":f=>`첨부: ${f}, 요요-문서-팀전체.md`,arch:f=>`첨부: 요요-문서-기술아키텍처.md, ${f}`,html:()=>"첨부: 슬라이드 보기 탭에서 받은 portfolio.html"};
+let gi=0;GP.forEach((g,i)=>{const b=document.createElement("button");b.type="button";b.textContent=g[0];b.onclick=()=>{gi=i;gRender()};$("gtabs").append(b)});
+const ROLEMD={"PM":"요요-문서-PM.md","프론트엔드":"요요-문서-프론트엔드.md","백엔드":"요요-문서-백엔드.md","데이터":"요요-문서-데이터.md","디자인":"요요-문서-디자인.md"};
+function gRender(){const v=id=>$(id).value.trim(),ph=(x,d)=>x?`\u0001${x}\u0002`:`\u0003${d}\u0002`;
+ const role=v("g-role"),md=ROLEMD[role];
+ const f={md,role:ph(role,"역할"),name:ph(v("g-name"),"이름"),contact:ph(v("g-contact"),"연락처"),gh:ph(v("g-gh"),"GitHub 주소"),did:ph(v("g-did"),"내가 한 일"),job:ph(v("g-job"),"회사 · 직무"),len:ph(v("g-len"),"글자 수")};
+ const raw=GP[gi][1](f);
+ $("gprompt").innerHTML=esc(raw).replace(/\u0001([^\u0002]*)\u0002/g,"<mark>$1</mark>").replace(/\u0003([^\u0002]*)\u0002/g,"<mark>[$1]</mark>");
+ $("gprompt").dataset.plain=raw.replace(/\u0001([^\u0002]*)\u0002/g,"$1").replace(/\u0003([^\u0002]*)\u0002/g,"[$1]");
+ $("ghint").textContent=GH[GP[gi][2]](md);
+ $("gtabs").querySelectorAll("button").forEach((b,j)=>b.classList.toggle("on",j===gi))}
+document.querySelectorAll("#guide .gf input").forEach(i=>i.addEventListener("input",gRender));
+$("g-role").onchange=()=>{const i=MDS.findIndex(d=>d[2].endsWith(ROLEMD[$("g-role").value]));if(i>=0){$("mdsel").value=i;mdLoad()}gRender()};
+$("gcp").onclick=async()=>{try{await navigator.clipboard.writeText($("gprompt").dataset.plain);$("gcp").textContent="복사했습니다"}catch(e){$("gcp").textContent="복사 안 됨"}setTimeout(()=>$("gcp").textContent="요청 문장 복사",1500)};
+$("g-role").onchange();
+
 render();loadDeck();mark(0);
 </script>
 </body>

@@ -16,7 +16,7 @@
 | `files/3-backend` | 백엔드 |
 | `files/4-data` | 데이터 · 인증 · DB |
 | `files/5-design` | 디자인 · UX/UI · 대시보드 |
-| `files/6-document` | 문서 포트폴리오 PDF · Word · Markdown |
+| `files/6-document` | 문서 포트폴리오 PDF · Word · Markdown, `parts`에 파트별 PDF · MD, `jpg`에 웹 보기용 쪽 이미지 |
 | `files/7-pitch` | 본선 제출용 발표자료 PDF 21쪽, 시연영상 37초 MP4, 2분 발표영상 MP4 이름 가림본과 원본 |
 
 각 역할 폴더의 `dark` · `light` 안에 PDF, 슬라이드 이미지 `jpg/01~09.jpg`, 고쳐 쓰는 원본 `portfolio.html`이 있습니다.
