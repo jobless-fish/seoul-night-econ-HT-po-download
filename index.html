@@ -178,7 +178,7 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
 .dlist .dl{margin-top:auto;padding-top:12px}
 .hero.page{aspect-ratio:auto;object-fit:contain;cursor:pointer;background:#fff}
 #docs .pk .dl,#pitch .dl{margin-top:10px}
-#guide{grid-template-columns:1fr 1fr}
+#guide{grid-template-columns:1fr 1.25fr}
 .mdv,.gd{display:flex;flex-direction:column;min-height:0}
 .mdbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
 .mdbar select{flex:1;min-width:0;font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
@@ -190,6 +190,30 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
 .gh{margin-right:auto;font-size:12.5px;color:var(--soft)}
 #guide .note{margin-top:8px}
 @media (max-width:860px){.dbtns{flex-direction:row;flex-wrap:wrap}.dbtns .sep{display:none}.dbtns button{gap:6px}.pgbox{flex:none;max-height:75vh}#docs,#guide{display:none}#docs.on,#guide.on{display:flex}.gf{grid-template-columns:1fr 1fr}.gf .w{grid-column:1/-1}#mdtxt{max-height:60vh}#gprompt{min-height:180px}.hero.page{max-height:none}}
+
+/* 쓰는 법 안내 팝업 */
+dialog.gw{background:var(--card);color:var(--fg);border-radius:18px;padding:22px 24px;width:min(760px,94vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.gw::backdrop{background:rgba(0,0,0,.55)}
+.gwh{display:flex;justify-content:space-between;align-items:center;gap:12px}.gwh b{font-size:19px}
+.gws{color:var(--soft);font-size:14px;margin:8px 0 14px}
+.gwc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gwc button{font:inherit;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.gwc button b{font-size:15px}.gwc button span{font-size:12.5px;color:var(--soft);line-height:1.45}
+.gwc button[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.gwd{display:none;margin-top:14px;font-size:14px}.gwd.on{display:block}
+.gwd ol{margin:0 0 10px;padding-left:20px}.gwd li{margin:4px 0}
+.gwd input{font:inherit;font-size:14px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:180px;margin-left:4px}
+.cmdw{position:relative;margin:0 0 10px}
+.cmd{margin:0;background:#17171a;color:#f2f1ee;border-radius:10px;padding:12px 80px 12px 14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.cmdw .cpy{position:absolute;top:8px;right:8px}
+.warn{font-size:13px;color:var(--soft);background:var(--chip);border-radius:10px;padding:10px 12px;margin:6px 0 0}
+.gwf{position:sticky;bottom:-22px;background:var(--card);padding-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.gwf label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.gre{margin-left:auto}
+#gmn{font-size:12.5px}
+.gf{grid-template-columns:repeat(4,1fr)}.gf .w2{grid-column:span 2}.gf .tglw .tgl{min-height:36px}
+@media (max-width:640px){.gwc{grid-template-columns:1fr}dialog.gw{padding:18px}}
+@media (max-width:860px){.gf{grid-template-columns:1fr 1fr}.gf .w,.gf .w2{grid-column:1/-1}}
 </style>
 </head>
 <body class="app">
@@ -313,24 +337,69 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
     <pre id="mdtxt" tabindex="0">불러오는 중…</pre>
   </div>
   <div class="panel gd">
-    <div class="pkh"><b>내 것으로 바꾸기</b><span>적는 대로 아래 요청 문장이 바뀝니다</span></div>
+    <div class="pkh"><b>내 것으로 바꾸기</b><span id="gmn"></span><button type="button" class="btn sm gre" id="gopen">쓰는 법 다시 보기</button></div>
+    <div class="vtabs" id="gtabs"></div>
     <div class="form gf">
       <label>내 역할<select id="g-role"><option value="PM">PM</option><option value="프론트엔드">프론트엔드</option><option value="백엔드">백엔드</option><option value="데이터">데이터</option><option value="디자인">디자인</option></select></label>
       <label>이름<input id="g-name" placeholder="홍길동"></label>
       <label>연락처 · 이메일<input id="g-contact"></label>
-      <label>GitHub 주소<input id="g-gh"></label>
-      <label class="w">내가 실제로 한 일<input id="g-did" placeholder="예: 지도 화면, 실시간 알림 연결"></label>
+      <label>GitHub 주소<input id="g-gh" placeholder="https://github.com/아이디"></label>
+      <label class="w2">내가 실제로 한 일<input id="g-did" placeholder="예: 지도 화면, 실시간 알림 연결"></label>
       <label>지원 회사 · 직무<input id="g-job"></label>
       <label>글자 수<input id="g-len" placeholder="700"></label>
+      <label class="w2">바꿔 넣을 프로젝트 저장소 주소<input id="g-repo" placeholder="Fork한 내 저장소 주소"></label>
+      <div class="tglw"><span class="tlab">슬라이드 버전</span><label class="tgl"><span>어두운</span><input type="checkbox" id="g-ver" role="switch" aria-label="밝은 버전"><i></i><span>밝은</span></label></div>
     </div>
-    <div class="vtabs" id="gtabs"></div>
     <pre id="gprompt"></pre>
     <div class="mdbar"><span class="gh" id="ghint"></span><button type="button" class="btn sm main" id="gcp">요청 문장 복사</button></div>
-    <p class="note">왼쪽 MD를 받아 AI 대화창에 첨부하고, 복사한 문장을 붙여 넣습니다. 결과는 본선 진출로만 쓰고, 문서에 없는 숫자나 성과는 넣지 않습니다. 적은 내용은 이 브라우저 밖으로 보내지 않습니다.</p>
+    <p class="note" id="gnote"></p>
   </div>
 </section>
 </main>
 
+<dialog id="gw" class="gw" aria-labelledby="gwt">
+  <div class="gwh"><b id="gwt">시작 전에, 자료를 어디로 가져갈지 고릅니다</b><button type="button" class="btn sm" id="gwx">닫기</button></div>
+  <p class="gws">이 페이지는 보고 고르는 곳입니다. 내 포트폴리오는 자료를 <b>내 컴퓨터</b>나 <b>내 GitHub</b>로 가져간 뒤 거기서 고칩니다. 이 공유 저장소에는 직접 올리지 않습니다.</p>
+  <div class="gwc">
+    <button type="button" data-m="zip"><b>1 · ZIP으로 받기</b><span>가장 쉬움. AI 대화창에 파일을 첨부해 고칩니다</span></button>
+    <button type="button" data-m="clone"><b>2 · 내 컴퓨터에 클론</b><span>Claude Code 같은 AI 코딩 도구가 파일을 직접 고칩니다</span></button>
+    <button type="button" data-m="fork"><b>3 · 내 GitHub로 Fork</b><span>내 저장소와 내 페이지 주소가 생깁니다</span></button>
+  </div>
+  <div class="gwd" data-for="zip">
+    <ol>
+      <li>아래 버튼이나 페이지 위쪽 <b>전체 받기</b>로 ZIP을 받아 압축을 풉니다.</li>
+      <li>내 역할 폴더를 엽니다. PM은 1-pm, 프론트엔드 2-frontend, 백엔드 3-backend, 데이터 4-data, 디자인 5-design입니다. 문서는 6-document/parts에 역할별로 있습니다.</li>
+      <li>Claude나 ChatGPT 같은 AI 대화창에 portfolio.html이나 MD 파일을 첨부하고, 이 탭에서 복사한 요청 문장을 붙여 넣습니다.</li>
+      <li>AI가 돌려준 내용으로 파일을 바꿔 저장하고, portfolio.html을 브라우저로 열어 인쇄에서 PDF로 저장합니다.</li>
+    </ol>
+    <a class="btn sm main" href="yoyo-portfolio.zip" download>ZIP 받기 · 64MB</a>
+  </div>
+  <div class="gwd" data-for="clone">
+    <ol>
+      <li>git이 없으면 git-scm.com에서 설치합니다. 맥은 터미널, 윈도우는 Git Bash를 엽니다.</li>
+      <li>아래 두 줄을 붙여 넣습니다. 최신본만 받아서 빠르고, my-portfolio 폴더가 생깁니다.</li>
+    </ol>
+    <div class="cmdw"><pre class="cmd">git clone --depth 1 https://github.com/jobless-fish/seoul-night-econ-HT-po-download.git my-portfolio
+cd my-portfolio</pre><button type="button" class="btn sm cpy">복사</button></div>
+    <ol start="3">
+      <li>그 폴더에서 Claude Code 같은 AI 코딩 도구를 열고, 이 탭의 <b>처음 시작</b> 문장부터 붙여 넣습니다.</li>
+      <li>다 고쳤으면 <b>PDF 다시 만들기</b> 문장으로 PDF를 새로 뽑습니다.</li>
+    </ol>
+  </div>
+  <div class="gwd" data-for="fork">
+    <ol>
+      <li>GitHub에 로그인하고 <a href="https://github.com/jobless-fish/seoul-night-econ-HT-po-download/fork" target="_blank" rel="noopener">이 저장소 Fork</a>를 누릅니다. 내 계정에 같은 이름의 저장소가 생깁니다.</li>
+      <li>내 GitHub 아이디를 적으면 아래 명령과 주소가 맞춰집니다. <input id="gw-id" placeholder="내 GitHub 아이디" autocomplete="off" spellcheck="false"></li>
+      <li>내 컴퓨터로 받아 AI 코딩 도구로 고치고, 다시 올립니다.</li>
+    </ol>
+    <div class="cmdw"><pre class="cmd" id="gwcmd"></pre><button type="button" class="btn sm cpy">복사</button></div>
+    <ol start="4">
+      <li>내 저장소 Settings › Pages에서 Branch를 main으로 고르고 저장하면 <b id="gwurl"></b> 주소로 공유됩니다.</li>
+    </ol>
+    <p class="warn">Fork한 저장소는 공개입니다. 전화번호 같은 개인 연락처는 올리기 전에 한 번 더 확인합니다. 프로젝트 코드도 내 GitHub에 남기려면 <a href="https://github.com/jobless-fish/yoyo-night-econ-HT/fork" target="_blank" rel="noopener">요요 프로젝트 저장소</a>도 같은 방법으로 Fork하고, 저장소 주소 바꾸기 문장으로 슬라이드 링크를 내 주소로 바꿉니다.</p>
+  </div>
+  <div class="gwf"><label><input type="checkbox" id="gw-skip"> 다음부터 이 안내 없이 열기</label><button type="button" class="btn main" id="gwgo">이 방법으로 시작</button></div>
+</dialog>
 <dialog id="lb">
   <img id="lbimg" alt="">
   <div class="nav"><button type="button" id="lbp">이전</button><span id="lbn"></span><button type="button" id="lbx">닫기</button><button type="button" id="lbnx">다음</button></div>
@@ -394,7 +463,7 @@ document.querySelectorAll(".vtabs button").forEach(b=>b.onclick=()=>{const v=VID
 let pk=1;const PKN=21;function pkGo(i){pk=(i+PKN-1)%PKN+1;const n=String(pk).padStart(2,"0");$("pkimg").src=`files/7-pitch/jpg/p-${n}.jpg`;$("pkimg").alt=`발표자료 ${pk}쪽`;$("pkn").textContent=`${pk} / ${PKN}`}
 $("pkprev").onclick=()=>pkGo(pk-1);$("pknext").onclick=()=>pkGo(pk+1);$("pkimg").onclick=()=>pkGo(pk+1);
 document.addEventListener("keydown",e=>{if(!$("pitch").classList.contains("on")||e.target.closest("input,select,textarea"))return;if(e.key==="ArrowRight")pkGo(pk+1);if(e.key==="ArrowLeft")pkGo(pk-1)});
-function showView(id,init){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===id));if(!init&&location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);if(id==="make")fit()}
+function showView(id,init){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===id));if(!init&&location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);if(id==="make")fit();if(id==="guide"&&typeof guideEnter==="function")setTimeout(guideEnter,0)}
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
 showView(["make","slides","pitch","docs","guide"].includes(location.hash.slice(1))?location.hash.slice(1):"make",true);
 async function loadDeck(){
@@ -452,27 +521,56 @@ const MDS=DOCS.filter(Boolean);
 MDS.forEach((d,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${d[2].split("/").pop()} · ${d[0]}`;$("mdsel").append(o)});
 let mdTok=0;async function mdLoad(){const d=MDS[+$("mdsel").value],t=++mdTok;$("mddl").href=DD+d[2];$("mdtxt").textContent="불러오는 중…";try{const x=await (await fetch(DD+d[2])).text();if(t===mdTok){$("mdtxt").textContent=x;$("mdtxt").scrollTop=0}}catch(e){$("mdtxt").textContent="불러오지 못했습니다. 받기로 내려받아 열어 주세요."}}
 $("mdsel").onchange=mdLoad;
-$("mdcp").onclick=async()=>{try{await navigator.clipboard.writeText($("mdtxt").textContent);$("mdcp").textContent="복사했습니다"}catch(e){$("mdcp").textContent="복사 안 됨"}setTimeout(()=>$("mdcp").textContent="내용 복사",1500)};
-const GP=[
- ["노란 칸 채우기",f=>`첨부한 '${f.md}'는 해커톤 프로젝트 '요요'의 내 포트폴리오 문서야. 【】로 표시된 칸을 아래 정보로 채워 줘.\n이름: ${f.name} / 연락처: ${f.contact} / GitHub: ${f.gh}\n정보가 없는 칸은 그대로 두고, 다른 문구와 숫자는 바꾸지 마. 마지막에 바꾼 칸 목록을 보여 줘.`,"md"],
- ["내가 한 일로 다듬기",f=>`첨부한 '${f.md}'를 내 실제 작업에 맞게 고쳐 줘.\n내가 한 일: ${f.did}\n이 목록에 없는 일은 '담당한 일'에서 지우고, 문서에 없는 수치나 성과는 만들지 마. 결과는 '본선 진출'로만 써. 마지막에 지운 줄과 바꾼 줄을 보여 줘.`,"md"],
- ["지원서 · 자기소개",f=>`첨부한 '${f.md}'와 '요요-문서-팀전체.md'만 근거로 ${f.job} 지원용 자기소개를 ${f.len}자 안팎으로 써 줘.\n내 역할: ${f.role} / 내가 한 일: ${f.did}\n문서에 있는 사실과 숫자만 쓰고, 없는 내용은 '확인 필요'로 표시해. 결과는 '본선 진출'로만 써.`,"md+team"],
- ["면접 준비",f=>`첨부한 '요요-문서-기술아키텍처.md'와 '${f.md}'를 보고 ${f.role} 직무 면접에서 나올 만한 질문 10개와 답을 써 줘.\n내가 한 일: ${f.did}\n답은 문서 내용을 근거로만 쓰고, 문서에 없는 건 '확인 필요'라고 적어.`,"arch"],
- ["슬라이드 문구",f=>`첨부한 portfolio.html은 '요요' 포트폴리오 슬라이드야. 내 역할은 ${f.role}. 【】로 표시된 칸을 채워 줘.\n이름: ${f.name} / 이메일 · 연락처: ${f.contact} / GitHub: ${f.gh}\n레이아웃, 다른 문구, 숫자는 바꾸지 마. 노란 배경 스타일은 지워 줘. 마지막에 바꾼 칸 목록을 보여 줘.`,"html"]];
-const GH={md:f=>`첨부: ${f}`,"md+team":f=>`첨부: ${f}, 요요-문서-팀전체.md`,arch:f=>`첨부: 요요-문서-기술아키텍처.md, ${f}`,html:()=>"첨부: 슬라이드 보기 탭에서 받은 portfolio.html"};
-let gi=0;GP.forEach((g,i)=>{const b=document.createElement("button");b.type="button";b.textContent=g[0];b.onclick=()=>{gi=i;gRender()};$("gtabs").append(b)});
+const copyBtn=(btn,get,label)=>btn.onclick=async()=>{try{await navigator.clipboard.writeText(get());btn.textContent="복사했습니다"}catch(e){btn.textContent="복사 안 됨"}setTimeout(()=>btn.textContent=label,1500)};
+copyBtn($("mdcp"),()=>$("mdtxt").textContent,"내용 복사");
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const MN={zip:"ZIP으로 받기",clone:"내 컴퓨터에 클론",fork:"내 GitHub로 Fork"};
+let gm=store.get("yoyo-gm")||"zip",gwPick=gm,gwShown=false;
+const ROLEK={"PM":"1-pm","프론트엔드":"2-frontend","백엔드":"3-backend","데이터":"4-data","디자인":"5-design"};
 const ROLEMD={"PM":"요요-문서-PM.md","프론트엔드":"요요-문서-프론트엔드.md","백엔드":"요요-문서-백엔드.md","데이터":"요요-문서-데이터.md","디자인":"요요-문서-디자인.md"};
-function gRender(){const v=id=>$(id).value.trim(),ph=(x,d)=>x?`\u0001${x}\u0002`:`\u0003${d}\u0002`;
- const role=v("g-role"),md=ROLEMD[role];
- const f={md,role:ph(role,"역할"),name:ph(v("g-name"),"이름"),contact:ph(v("g-contact"),"연락처"),gh:ph(v("g-gh"),"GitHub 주소"),did:ph(v("g-did"),"내가 한 일"),job:ph(v("g-job"),"회사 · 직무"),len:ph(v("g-len"),"글자 수")};
- const raw=GP[gi][1](f);
+const OLDREPO="https://github.com/jobless-fish/yoyo-night-econ-HT";
+function ctx(){const v=id=>$(id).value.trim(),ph=(x,d)=>x?`\u0001${x}\u0002`:`\u0003${d}\u0002`,role=v("g-role"),k=ROLEK[role],ver=$("g-ver").checked?"light":"dark",cl=gm!=="zip";
+ const P2={html:cl?`files/${k}/${ver}/portfolio.html`:`${k}/${ver}/portfolio.html`,md:(cl?"files/":"")+`6-document/parts/${ROLEMD[role]}`,team:(cl?"files/":"")+"6-document/parts/요요-문서-팀전체.md",arch:(cl?"files/":"")+"6-document/parts/요요-문서-기술아키텍처.md",guide:cl?"files/00-사용 안내.md":"00-사용 안내.md"};
+ const src=key=>cl?"`"+P2[key]+"`":`'${P2[key].split("/").pop()}'`;
+ return {cl,k,ver,P2,src,role:ph(role,"역할"),name:ph(v("g-name"),"이름"),contact:ph(v("g-contact"),"연락처"),gh:ph(v("g-gh"),"GitHub 주소"),did:ph(v("g-did"),"내가 한 일"),job:ph(v("g-job"),"회사 · 직무"),len:ph(v("g-len"),"글자 수"),repo:ph(v("g-repo"),"내 저장소 주소")}}
+const back=f=>f.cl?"":"\n고친 파일은 전체 내용을 다시 줘.";
+const fl=(f,keys)=>(f.cl?"파일: ":"첨부한 파일: ")+keys.map(f.src).join(", ")+"\n";
+const GP=[
+ ["처음 시작",f=>f.cl?`이 폴더는 해커톤 프로젝트 '요요'의 포트폴리오 자료야. README.md와 ${f.src("guide")} 파일을 먼저 읽어 줘.\n내 역할은 ${f.role}. 이 역할에 맞는 파일 목록과 채워야 할 【】 칸 목록을 정리해 줘.\n아직 아무 파일도 고치지 마. 나는 코딩을 잘 모르니 다음에 할 일을 순서대로 알려 줘.`:`${fl(f,["guide"])}해커톤 프로젝트 '요요' 포트폴리오 자료의 사용 안내야. 내 역할은 ${f.role}.\n어떤 파일을 어떤 순서로 고치면 되는지 단계별로 알려 줘. 나는 코딩을 잘 모르니 파일 여는 방법부터 쉽게 설명해 줘.`,f=>["guide"],[]],
+ ["노란 칸 채우기",f=>`${fl(f,["html","md"])}이 파일들에서 【】로 표시된 칸을 아래 정보로 채워 줘.\n이름: ${f.name} / 연락처: ${f.contact} / GitHub: ${f.gh}\n정보가 없는 칸은 그대로 두고, 레이아웃과 다른 문구, 숫자는 바꾸지 마. 슬라이드의 노란 배경 스타일은 지워 줘.\n마지막에 바꾼 칸 목록을 보여 줘.${back(f)}`,f=>["html","md"],["name","contact","gh","ver"]],
+ ["내가 한 일로 다듬기",f=>`${fl(f,["md"])}이 문서를 내 실제 작업에 맞게 고쳐 줘.\n내가 한 일: ${f.did}\n이 목록에 없는 일은 '담당한 일'에서 지우고, 문서에 없는 수치나 성과는 만들지 마. 결과는 '본선 진출'로만 써.\n마지막에 지운 줄과 바꾼 줄을 보여 줘.${back(f)}`,f=>["md"],["did"]],
+ ["저장소 주소 바꾸기",f=>`${fl(f,["html","md"])}이 파일들에 있는 프로젝트 저장소 주소를 바꿔 줘.\n지금 주소: ${OLDREPO}\n바꿀 주소: ${f.repo}\n링크 주소와 화면에 보이는 글자 둘 다 바꾸고, 다른 링크와 문구는 그대로 둬. GitHub 칸에는 ${f.gh} 를 넣어 줘.\n마지막에 바꾼 줄 목록을 보여 줘.${back(f)}`,f=>["html","md"],["repo","gh","ver"]],
+ ["PDF 다시 만들기",f=>f.cl?`${fl(f,["html"])}이 슬라이드를 PDF로 다시 저장해 줘. 1920x1080 슬라이드 9장이 한 쪽에 한 장씩 들어가게, 배경 그래픽은 켜고 여백은 없이.\nPlaywright나 크롬 헤드리스를 쓰고, 결과는 \`files/${f.k}/${f.ver}/my-portfolio.pdf\`로 저장해 줘.\n저장한 뒤 쪽 수가 9인지, 【】 노란 칸이 남았는지 확인해서 알려 줘.`:`AI 없이 직접 따라 합니다.\n1. ${f.P2.html} 파일을 크롬이나 엣지로 엽니다. shot.jpg가 같은 폴더에 있어야 합니다.\n2. Ctrl+P를 누릅니다. 맥은 Cmd+P입니다.\n3. 대상은 PDF로 저장, 여백은 없음, 배경 그래픽은 켜기로 고르고 저장합니다.\n4. 9쪽인지, 노란 칸이 남지 않았는지 확인합니다.`,f=>f.cl?["html"]:null,["ver"]],
+ ["지원서 · 자기소개",f=>`${fl(f,["md","team"])}이 파일들만 근거로 지원용 자기소개를 써 줘.\n지원 회사 · 직무: ${f.job} / 분량: ${f.len}자 안팎\n내 역할: ${f.role} / 내가 한 일: ${f.did}\n문서에 있는 사실과 숫자만 쓰고, 없는 내용은 '확인 필요'로 표시해. 결과는 '본선 진출'로만 써.`,f=>["md","team"],["did","job","len"]],
+ ["면접 준비",f=>`${fl(f,["arch","md"])}이 파일들을 보고 ${f.role} 직무 면접에서 나올 만한 질문 10개와 답을 써 줘.\n내가 한 일: ${f.did}\n답은 문서 내용을 근거로만 쓰고, 문서에 없는 건 '확인 필요'라고 적어.`,f=>["arch","md"],["did"]]];
+const GF={name:"g-name",contact:"g-contact",gh:"g-gh",did:"g-did",job:"g-job",len:"g-len",repo:"g-repo",ver:"g-ver"};
+let gi=0;GP.forEach((g,i)=>{const b=document.createElement("button");b.type="button";b.textContent=g[0];b.onclick=()=>{gi=i;gRender()};$("gtabs").append(b)});
+function gRender(){const f=ctx(),raw=GP[gi][1](f),files=GP[gi][2](f);
  $("gprompt").innerHTML=esc(raw).replace(/\u0001([^\u0002]*)\u0002/g,"<mark>$1</mark>").replace(/\u0003([^\u0002]*)\u0002/g,"<mark>[$1]</mark>");
  $("gprompt").dataset.plain=raw.replace(/\u0001([^\u0002]*)\u0002/g,"$1").replace(/\u0003([^\u0002]*)\u0002/g,"[$1]");
- $("ghint").textContent=GH[GP[gi][2]](md);
- $("gtabs").querySelectorAll("button").forEach((b,j)=>b.classList.toggle("on",j===gi))}
-document.querySelectorAll("#guide .gf input").forEach(i=>i.addEventListener("input",gRender));
+ $("ghint").textContent=!files?"AI에게 보내지 않고 따라 하는 순서입니다":f.cl?"내려받은 폴더에서 연 AI 코딩 도구에 붙여 넣습니다":"첨부: "+files.map(x=>f.P2[x]).join(", ");
+ $("gcp").textContent=files?"요청 문장 복사":"순서 복사";
+ $("gmn").textContent="가져온 방법 · "+MN[gm];
+ $("gnote").textContent=(f.cl?"AI 코딩 도구가 파일을 직접 고치니, 고친 뒤 바뀐 곳을 꼭 열어 확인합니다. ":"ZIP 안의 파일을 AI 대화창에 첨부하고 복사한 문장을 붙여 넣습니다. ")+"결과는 본선 진출로만 쓰고, 문서에 없는 숫자나 성과는 넣지 않습니다. 적은 내용은 이 브라우저 밖으로 보내지 않습니다.";
+ $("gtabs").querySelectorAll("button").forEach((b,j)=>b.classList.toggle("on",j===gi));
+ const use=GP[gi][3];Object.entries(GF).forEach(([k,id])=>$(id).closest("label,.tglw").classList.toggle("hide",!use.includes(k)))}
+document.querySelectorAll("#guide .gf input").forEach(i=>i.addEventListener(i.type==="checkbox"?"change":"input",gRender));
 $("g-role").onchange=()=>{const i=MDS.findIndex(d=>d[2].endsWith(ROLEMD[$("g-role").value]));if(i>=0){$("mdsel").value=i;mdLoad()}gRender()};
-$("gcp").onclick=async()=>{try{await navigator.clipboard.writeText($("gprompt").dataset.plain);$("gcp").textContent="복사했습니다"}catch(e){$("gcp").textContent="복사 안 됨"}setTimeout(()=>$("gcp").textContent="요청 문장 복사",1500)};
+$("gcp").onclick=async()=>{const l=$("gcp").textContent;try{await navigator.clipboard.writeText($("gprompt").dataset.plain);$("gcp").textContent="복사했습니다"}catch(e){$("gcp").textContent="복사 안 됨"}setTimeout(()=>$("gcp").textContent=l,1500)};
+/* 안내 팝업 */
+const gw=$("gw");
+function gwSel(m){gwPick=m;gw.querySelectorAll(".gwc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));gw.querySelectorAll(".gwd").forEach(d=>d.classList.toggle("on",d.dataset.for===m))}
+function gwCmd(){const id=$("gw-id").value.trim().replace(/^@/,"")||"아이디";$("gwcmd").textContent=`git clone --depth 1 https://github.com/${id}/seoul-night-econ-HT-po-download.git my-portfolio\ncd my-portfolio\n\n# 고친 뒤 올리기\ngit add -A\ngit commit -m "내 포트폴리오"\ngit push`;$("gwurl").textContent=`https://${id.toLowerCase()}.github.io/seoul-night-econ-HT-po-download/`}
+gw.querySelectorAll(".gwc button").forEach(b=>b.onclick=()=>gwSel(b.dataset.m));
+gw.querySelectorAll(".cpy").forEach(b=>copyBtn(b,()=>b.previousElementSibling.textContent,"복사"));
+$("gw-id").addEventListener("input",gwCmd);
+function gwOpen(){gwSel(gm);$("gw-skip").checked=store.get("yoyo-gw-skip")==="1";gwCmd();gwShown=true;if(!gw.open)gw.showModal()}
+$("gwx").onclick=()=>gw.close();gw.addEventListener("click",e=>{if(e.target===gw)gw.close()});
+$("gwgo").onclick=()=>{gm=gwPick;store.set("yoyo-gm",gm);store.set("yoyo-gw-skip",$("gw-skip").checked?"1":"0");
+ const id=$("gw-id").value.trim().replace(/^@/,"");if(gm==="fork"&&id){if(!$("g-gh").value)$("g-gh").value=`https://github.com/${id}`;if(!$("g-repo").value)$("g-repo").value=`https://github.com/${id}/yoyo-night-econ-HT`}
+ gw.close();gRender()};
+$("gopen").onclick=gwOpen;
+function guideEnter(){if(!gwShown&&store.get("yoyo-gw-skip")!=="1")gwOpen()}
 $("g-role").onchange();
 
 render();loadDeck();mark(0);
