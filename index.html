@@ -159,6 +159,9 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
 #pkvid{max-width:100%;max-height:100%;border-radius:10px;background:#000;display:block}
 .thumbs.t10{grid-template-columns:repeat(10,1fr);max-width:none;gap:6px}
 #pitch .note{margin-top:10px}
+.pgnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-weight:700;font-size:14px}
+.pgnav button{font:inherit;padding:7px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+#pkimg{cursor:pointer}
 @media (max-width:860px){#pitch{display:none}#pitch.on{display:flex}}
 </style>
 </head>
@@ -170,7 +173,7 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
     <p class="lead">밤 시간 빈 테이블을 근처 손님과 이어 주는 PWA 요요의 포트폴리오. 팀 전체와 역할 5개, 어두운 · 밝은 버전 9장 슬라이드, 문서, 발표자료와 시연영상. 이름 칸은 비워 두었습니다.</p>
   </div>
   <div class="actions">
-    <a class="btn main" href="yoyo-portfolio.zip" download="yoyo-portfolio.zip">전체 받기 <small>ZIP · 56MB</small></a>
+    <a class="btn main" href="yoyo-portfolio.zip" download="yoyo-portfolio.zip">전체 받기 <small>ZIP · 52MB</small></a>
     <a class="btn" href="files/00-사용 안내.pdf">사용 안내 PDF</a>
   </div>
   <nav class="views" id="views">
@@ -239,12 +242,12 @@ main{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:14px 
 
 <section class="view" id="pitch">
   <div class="panel pk">
-    <div class="pkh"><b>발표자료</b><span>본선 발표 10장</span></div>
+    <div class="pkh"><b>발표자료</b><span>본선 제출용 21쪽 · 본편 10쪽과 부록</span></div>
     <div class="herobox"><img class="hero" id="pkimg" alt="발표자료 1쪽" src="files/7-pitch/jpg/p-01.jpg"></div>
-    <div class="thumbs t10" id="pkth"></div>
+    <div class="pgnav"><button type="button" id="pkprev" aria-label="이전 쪽">이전</button><span id="pkn">1 / 21</span><button type="button" id="pknext" aria-label="다음 쪽">다음</button></div>
     <div class="dl">
-      <a class="btn main" href="files/7-pitch/요요-발표자료.pdf" download>PDF 받기 <small>10쪽</small></a>
-      <a class="btn" href="files/7-pitch/요요-발표자료.html" download>발표용 HTML <small>영상 포함, 브라우저에서 넘기기</small></a>
+      <a class="btn main" href="files/7-pitch/요요-발표자료.pdf" download>PDF 받기 <small>21쪽</small></a>
+      <a class="btn" href="files/7-pitch/요요-발표자료.pdf" target="_blank" rel="noopener">새 탭에서 보기</a>
     </div>
   </div>
   <div class="panel pk">
@@ -345,7 +348,9 @@ function goSlide(i){pvIdx=Math.max(0,Math.min(8,i));place();mark(pvIdx)}
 function mark(i){$("pvn").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i))}
 let wheelT=0;$("pvbox").addEventListener("wheel",e=>{e.preventDefault();const t=Date.now();if(t-wheelT<350||Math.abs(e.deltaY)<8)return;wheelT=t;goSlide(pvIdx+(e.deltaY>0?1:-1))},{passive:false});
 new ResizeObserver(fit).observe($("pvbox"));
-const pkth=$("pkth");for(let i=1;i<=10;i++){const n=String(i).padStart(2,"0"),b=document.createElement("button");b.type="button";b.innerHTML=`<img loading="lazy" alt="${i}쪽" src="files/7-pitch/jpg/p-${n}.jpg">`;b.onclick=()=>{$("pkimg").src=`files/7-pitch/jpg/p-${n}.jpg`;$("pkimg").alt=`발표자료 ${i}쪽`;pkth.querySelectorAll("button").forEach((x,j)=>x.setAttribute("aria-current",j===i-1))};if(i===1)b.setAttribute("aria-current","true");pkth.append(b)}
+let pk=1;const PKN=21;function pkGo(i){pk=(i+PKN-1)%PKN+1;const n=String(pk).padStart(2,"0");$("pkimg").src=`files/7-pitch/jpg/p-${n}.jpg`;$("pkimg").alt=`발표자료 ${pk}쪽`;$("pkn").textContent=`${pk} / ${PKN}`}
+$("pkprev").onclick=()=>pkGo(pk-1);$("pknext").onclick=()=>pkGo(pk+1);$("pkimg").onclick=()=>pkGo(pk+1);
+document.addEventListener("keydown",e=>{if(!$("pitch").classList.contains("on")||e.target.closest("input,select,textarea"))return;if(e.key==="ArrowRight")pkGo(pk+1);if(e.key==="ArrowLeft")pkGo(pk-1)});
 function showView(id,init){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===id));if(!init&&location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);if(id==="make")fit()}
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
 showView(["make","slides","pitch","docs"].includes(location.hash.slice(1))?location.hash.slice(1):"make",true);
