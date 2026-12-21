@@ -5,7 +5,7 @@
 
 - 페이지: https://jobless-fish.github.io/seoul-night-econ-HT-po-download/
 - 쓰는 법: [사용 안내 PDF](files/00-사용%20안내.pdf)
-- 전체 받기: [최신 릴리스의 yoyo-portfolio.zip](https://github.com/jobless-fish/seoul-night-econ-HT-po-download/releases/latest)
+- 전체 받기: [yoyo-portfolio.zip](yoyo-portfolio.zip)
 
 | 폴더 | 내용 |
 | --- | --- |
