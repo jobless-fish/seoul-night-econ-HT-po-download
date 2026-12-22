@@ -6,13 +6,13 @@
 <title>요요 포트폴리오 자료</title>
 <meta name="description" content="2026 서울 야간경제 해커톤 본선 진출작 요요의 포트폴리오 슬라이드와 문서. 역할별로 골라 받아 고쳐 쓰는 자료입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--fg:#17171a;--soft:#5d5d66;--line:#e2e0da;--acc:#ff5a1f;--accbg:#fff0e8;--chip:#efede7}
 @media (prefers-color-scheme:dark){:root{--bg:#121214;--card:#1b1b1f;--fg:#f2f1ee;--soft:#a3a3ad;--line:#2d2d33;--acc:#ff7a45;--accbg:#2a1a12;--chip:#25252a}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 header{padding:72px 0 40px}
@@ -418,17 +418,17 @@ const NAMES=["표지","목차","소개","핵심역량","프로젝트 경험","�
 let cur=0,v="dark",idx=0;
 const $=id=>document.getElementById(id);
 const base=()=>`files/${P[cur].k}/${v}/`;
-const img=i=>`${base()}jpg/${String(i+1).padStart(2,"0")}.jpg`;
+const img=(i,s="")=>`${base()}jpg/${s}${String(i+1).padStart(2,"0")}.jpg`;
 P.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=p.t;b.onclick=()=>{cur=i;idx=0;render()};$("tabs").append(b)});
 $("sver").onchange=()=>{v=$("sver").checked?"light":"dark";render()};
-function show(i){idx=i;$("hero").src=img(i);$("hero").alt=`${P[cur].t} ${NAMES[i]} 슬라이드`;$("thumbs").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i))}
+function show(i){idx=i;$("hero").src=img(i,"m/");$("hero").alt=`${P[cur].t} ${NAMES[i]} 슬라이드`;$("thumbs").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i))}
 function render(){
  const p=P[cur];
  $("tabs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-selected",i===cur));
 
  $("pt").textContent=`${p.t} · ${v==="dark"?"어두운":"밝은"} 버전`;$("pd").textContent=p.d;
  const th=$("thumbs");th.innerHTML="";
- NAMES.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.title=n;b.innerHTML=`<img loading="lazy" alt="${n}" src="${img(i)}">`;b.onclick=()=>show(i);th.append(b)});
+ NAMES.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.title=n;b.innerHTML=`<img loading="lazy" decoding="async" alt="${n}" src="${img(i,"t/")}">`;b.onclick=()=>show(i);th.append(b)});
  show(idx);
  $("dpdf").href=`${base()}${PDF[p.k][v]}`;
  $("dhtml").href=`${base()}portfolio.html`;
