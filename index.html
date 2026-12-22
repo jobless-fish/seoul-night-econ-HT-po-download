@@ -278,7 +278,7 @@ dialog.gw::backdrop{background:rgba(0,0,0,.55)}
       <div class="tabs" role="tablist" id="tabs"></div>
       <label class="tgl"><span>어두운</span><input type="checkbox" id="sver" role="switch" aria-label="밝은 버전"><i></i><span>밝은</span></label>
     </div>
-    <div class="herobox"><img class="hero" id="hero" alt=""></div>
+    <div class="herobox"><img class="hero" id="hero" alt="" loading="lazy" decoding="async"></div>
     <div class="thumbs" id="thumbs"></div>
     <div class="dl">
       <span class="pt"><b id="pt"></b> <span id="pd"></span></span>
@@ -292,7 +292,7 @@ dialog.gw::backdrop{background:rgba(0,0,0,.55)}
 <section class="view" id="pitch">
   <div class="panel pk">
     <div class="pkh"><b>발표자료</b><span>본선 제출용 21쪽 · 본편 10쪽과 부록</span></div>
-    <div class="herobox"><img class="hero" id="pkimg" alt="발표자료 1쪽" src="files/7-pitch/jpg/p-01.jpg"></div>
+    <div class="herobox"><img class="hero" id="pkimg" alt="발표자료 1쪽" loading="lazy" decoding="async" src="files/7-pitch/jpg/p-01.jpg"></div>
     <div class="pgnav"><button type="button" id="pkprev" aria-label="이전 쪽">이전</button><span id="pkn">1 / 21</span><button type="button" id="pknext" aria-label="다음 쪽">다음</button></div>
     <div class="dl">
       <a class="btn main" href="files/7-pitch/요요-발표자료.pdf" download>PDF 받기 <small>21쪽</small></a>
@@ -302,7 +302,7 @@ dialog.gw::backdrop{background:rgba(0,0,0,.55)}
   <div class="panel pk">
     <div class="pkh"><b>영상</b><span id="vdesc">37초 · 손님 앱, 사장님 화면, 서버 데이터 흐름</span></div>
     <div class="vtabs" role="tablist"><button type="button" class="on" data-v="0">시연영상 37초</button><button type="button" data-v="1">발표영상 2분 · 이름 가림</button><button type="button" data-v="2">발표영상 2분 · 원본</button></div>
-    <div class="herobox"><video id="pkvid" controls playsinline preload="metadata" poster="files/7-pitch/poster.jpg" src="files/7-pitch/요요-시연영상-37초.mp4"></video></div>
+    <div class="herobox"><video id="pkvid" controls playsinline preload="none" data-poster="files/7-pitch/poster.jpg" src="files/7-pitch/요요-시연영상-37초.mp4"></video></div>
     <div class="dl">
       <a class="btn" id="vdl" href="files/7-pitch/요요-시연영상-37초.mp4" download>영상 받기 <small>MP4 · 2.7MB</small></a>
     </div>
@@ -320,7 +320,7 @@ dialog.gw::backdrop{background:rgba(0,0,0,.55)}
   </div>
   <div class="panel pk">
     <div class="pkh"><b id="dt">전체</b><span id="dd"></span></div>
-    <div class="pgbox" id="dbox" tabindex="0"><img id="dimg" alt="" src="files/6-document/jpg/d-01.jpg"></div>
+    <div class="pgbox" id="dbox" tabindex="0"><img id="dimg" alt="" loading="lazy" decoding="async" src="files/6-document/jpg/d-01.jpg"></div>
     <div class="pgnav"><button type="button" id="dprev" aria-label="이전 쪽">이전</button><span id="dn">1 / 29</span><button type="button" id="dnext" aria-label="다음 쪽">다음</button></div>
     <div class="dl">
       <a class="btn main" id="dpdfb" href="#" download>PDF 받기 <small id="dps"></small></a>
@@ -463,7 +463,7 @@ document.querySelectorAll(".vtabs button").forEach(b=>b.onclick=()=>{const v=VID
 let pk=1;const PKN=21;function pkGo(i){pk=(i+PKN-1)%PKN+1;const n=String(pk).padStart(2,"0");$("pkimg").src=`files/7-pitch/jpg/p-${n}.jpg`;$("pkimg").alt=`발표자료 ${pk}쪽`;$("pkn").textContent=`${pk} / ${PKN}`}
 $("pkprev").onclick=()=>pkGo(pk-1);$("pknext").onclick=()=>pkGo(pk+1);$("pkimg").onclick=()=>pkGo(pk+1);
 document.addEventListener("keydown",e=>{if(!$("pitch").classList.contains("on")||e.target.closest("input,select,textarea"))return;if(e.key==="ArrowRight")pkGo(pk+1);if(e.key==="ArrowLeft")pkGo(pk-1)});
-function showView(id,init){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===id));if(!init&&location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);if(id==="make")fit();if(id==="guide"&&typeof guideEnter==="function")setTimeout(guideEnter,0)}
+function showView(id,init){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===id));if(!init&&location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);if(id==="make")fit();if(id==="pitch"&&!$("pkvid").poster&&$("pkvid").dataset.poster)$("pkvid").poster=$("pkvid").dataset.poster;if(id==="guide"&&typeof guideEnter==="function")setTimeout(guideEnter,0)}
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
 showView(["make","slides","pitch","docs","guide"].includes(location.hash.slice(1))?location.hash.slice(1):"make",true);
 async function loadDeck(){
@@ -472,7 +472,7 @@ async function loadDeck(){
  if(key===mk.key)return;mk.key=key;mk.dir=`files/${key}/`;
  const tok=++loadTok;
  let h=await (await fetch(mk.dir+"portfolio.html")).text();if(tok!==loadTok)return;
- h=h.replace("<head>",`<head><base href="${new URL(mk.dir,location.href)}">`).replace("</style>","section{margin:0 0 24px!important}body{background:#888!important;margin:0}.pill.filled{background:none;color:inherit;padding-left:0;padding-right:0}</style>");
+ h=h.split('src="shot.jpg"').join('src="shot-m.jpg"').replace("<head>",`<head><base href="${new URL(mk.dir,location.href)}">`).replace("</style>","section{margin:0 0 24px!important}body{background:#888!important;margin:0}.pill.filled{background:none;color:inherit;padding-left:0;padding-right:0}</style>");
  const f=$("pv");f.onload=()=>{if(tok!==loadTok)return;pvDoc=f.contentDocument;
   pvDoc.querySelectorAll(".pill").forEach(e=>{const m=e.textContent.match(/^【(.*)】$/);if(m)e.dataset.ph=m[1]});
   apply();fit();};
@@ -498,7 +498,7 @@ async function exportHtml(){
  if(!filled)throw new Error(isTeam()?"이름을 한 명 이상 적어 주세요.":"이름을 적어 주세요.");
  const shot=await toData(await (await fetch(mk.dir+"shot.jpg")).blob());
  let h="<!DOCTYPE html>\n"+pvDoc.documentElement.outerHTML;
- h=h.replace(/<base [^>]*>/,"").replace("section{margin:0 0 24px!important}body{background:#888!important;margin:0}","").split('src="shot.jpg"').join(`src="${shot}"`).replace(/ data-ph="[^"]*"/g,"");
+ h=h.replace(/<base [^>]*>/,"").replace("section{margin:0 0 24px!important}body{background:#888!important;margin:0}","").split('src="shot-m.jpg"').join(`src="${shot}"`).replace(/ data-ph="[^"]*"/g,"");
  return {h,file:`yoyo-portfolio-${P[+$("mpart").value].f}-${($("mver").checked?"light":"dark")}.html`};
 }
 async function run(fn){$("mkmsg").textContent="만드는 중…";try{await fn(await exportHtml());return true}catch(e){$("mkmsg").textContent=e.message;return false}}
